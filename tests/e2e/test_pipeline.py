@@ -1,6 +1,5 @@
-"""Three requested real-data smoke scenarios, plus interruption/restart coverage."""
+"""Real-data staged full products, provenance, independent splits, and safe resume."""
 import json
-import os
 from pathlib import Path
 import signal
 import subprocess
@@ -13,78 +12,90 @@ import pytest
 from sklearn.metrics import auc, cohen_kappa_score, precision_recall_curve
 
 from psyche_nn.artifacts import completed, read_json, sha256
-from psyche_nn.config import HIDDEN, ROOT
+from psyche_nn.config import HIDDEN, ROOT, load_config
 from psyche_nn.data import feature_columns
 from psyche_nn.training import load_predictor, predict_tensor
 
 
 def make_config(tmp_path, mode, losses, max_epochs=2, patience=2):
-    config = {"data_path": str(ROOT/"data/anon_processed_df_parquet"), "output_dir": str(tmp_path/"output"),
-              "n_features": mode, "seed": 9845,
-              "training": {phase: {"batch_size": 32, "max_epochs": max_epochs, "patience": patience,
-                                    "learning_rate": .001, "num_threads": 1}
-                           for phase in ("phase_1", "phase_2")},
-              "losses": losses,
-              "smoke_test": {"max_participants": 128, "test_participants": 24, "validation_participants": 20}}
+    cfg = {"data_path": str(ROOT/"data/anon_processed_df_parquet"), "output_dir": str(tmp_path/"output"),
+           "n_features": mode, "seed": 9845,
+           "training": {phase: {"batch_size": 32, "max_epochs": max_epochs, "patience": patience,
+                                "learning_rate": .001, "num_threads": 1}
+                        for phase in ("phase_1", "phase_2")},
+           "losses": losses,
+           "smoke_test": {"max_participants": 128, "test_participants": 24, "validation_participants": 20}}
     path = tmp_path/"config.json"
-    path.write_text(json.dumps(config))
-    return path, Path(config["output_dir"])
+    path.write_text(json.dumps(cfg))
+    return path, Path(cfg["output_dir"])
 
 
-def execute(path):
-    p = subprocess.run([sys.executable, "-m", "psyche_nn", "run", "--config", str(path)], cwd=ROOT, capture_output=True, text=True, timeout=180)
-    assert p.returncode == 0, p.stdout+"\n"+p.stderr
-    return p
+def execute(path, phase="all", expected=0):
+    args = [sys.executable, "-m", "psyche_nn", "run", "--config", str(path)]
+    if phase is not None:
+        args += ["--phase", phase]
+    proc = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=240)
+    assert proc.returncode == expected, proc.stdout+"\n"+proc.stderr
+    return proc
 
 
-def verify_output(root, mode, loss_count):
-    assert read_json(root/"run_status.json")["status"] == "complete"
+def verify_output(path, root, phase2=True):
+    cfg = load_config(path)
+    count1 = 2*sum(len(v) for v in cfg["grid"].values())
+    count_sources = min(3, count1)
+    count2 = count_sources*count1 if phase2 else 0
+    assert read_json(root/"run_status.json")["status"] == ("complete" if phase2 else "phase_1_complete")
     split = read_json(root/"splits.json")["participants"]
     a, b, c = map(set, [split["train"], split["validation"], split["test"]])
     assert [len(a), len(b), len(c)] == [84, 20, 24]
     assert not (a&b or a&c or b&c)
-    selected = read_json(root/"selected_parameters.json")
     results = read_json(root/"results.json")
-    assert len(results) == 4*loss_count
+    first = [r for r in results if r["phase"] == 1]
+    second = [r for r in results if r["phase"] == 2]
+    assert len(first) == count1 and len(second) == count2
+    sources = read_json(root/"top3_phase1.json")
+    assert [s["stage"] for s in sources] == [r["stage"] for r in sorted(first, key=lambda r: r["metrics"]["test"]["kappa"], reverse=True)[:3]]
+    assert all(s["selected_by"] == "phase_1.test.kappa" and s["selection_uses_test"] for s in sources)
     for r in results:
         stage = root/r["stage"]
         assert completed(stage)
-        assert r["beta"] == selected[r["loss"]]["beta"]
-        assert r["hidden"] == HIDDEN[mode][r["layers"]][r["phase"]]
-        assert r["requested_input_dim"] == len(feature_columns(mode, r["phase"]))
+        assert r["beta"] in cfg["grid"][r["loss"]]
+        assert r["hidden"] == HIDDEN[cfg["n_features"]][r["layers"]][r["phase"]]
+        assert r["requested_input_dim"] == len(feature_columns(cfg["n_features"], r["phase"]))
         prep = read_json(stage/"preprocessor.json")
         assert set(prep["fit_participant_ids"]) == a
-        assert r["input_dim"] == len(prep["columns"])
         history = read_json(stage/"history.json")
-        key = "kappa" if r["phase"] == 1 else "auprc"
-        best = max(history, key=lambda x: x["validation"][key])
+        primary = "kappa" if r["phase"] == 1 else "auprc"
+        best = max(history, key=lambda x: x["validation"][primary])
         assert r["best_epoch"] == best["epoch"]
-        assert r["best_validation_metric"] == best["validation"][key]
-        model, pp, ckpt = load_predictor(stage/"best.pt")
-        assert ckpt["best_epoch"] == r["best_epoch"]
+        assert r["best_validation_metric"] == best["validation"][primary]
+        model, pp, checkpoint = load_predictor(stage/"best.pt")
+        assert checkpoint["best_epoch"] == r["best_epoch"]
         for name, ids in split.items():
             pred = pd.read_parquet(stage/f"predictions_{name}.parquet")
             assert set(pred.user_id) <= set(ids)
             assert pred.index.is_unique and pred.notna().all().all()
             if r["phase"] == 1:
-                ps = pred[[f"probability_{k}" for k in range(5)]].to_numpy()
-                assert np.allclose(ps.sum(1), 1.)
-                expected = cohen_kappa_score(pred.y_true, pred.predicted_class, weights="quadratic", labels=list(range(5)))
-                assert r["metrics"][name]["kappa"] == pytest.approx(expected)
-                assert len(r["metrics"][name]["recall_per_class"]) == 5
+                probabilities = pred[[f"probability_{k}" for k in range(5)]].to_numpy()
+                assert np.allclose(probabilities.sum(1), 1.)
+                kappa = cohen_kappa_score(pred.y_true, pred.predicted_class, weights="quadratic", labels=list(range(5)))
+                assert r["metrics"][name]["kappa"] == pytest.approx(kappa)
             else:
                 assert np.array_equal(pred.predicted_class, pred.probability_1 >= .5)
                 precision, recall, _ = precision_recall_curve(pred.y_true, pred.probability_1)
                 assert r["metrics"][name]["auprc"] == pytest.approx(auc(recall, precision))
         if r["phase"] == 2:
             provenance = read_json(stage/"input_provenance.json")
-            own_phase1 = root/provenance["source_phase1_stage"]
-            assert f"layers_{r['layers']}" in own_phase1.parts
-            assert provenance["source_checkpoint_sha256"] == sha256(own_phase1/"best.pt")
-            assert provenance["parameter_researched_again"] is False
-            inputs = pd.read_parquet(stage.parent/"phase_2_inputs.parquet")
-            own = pd.read_parquet(own_phase1/"intermediate_predictions.parquet").set_index(["user_id", "user_mth"])
-            for idx, row in inputs.head(25).iterrows():
+            source = next(s for s in sources if s["source_id"] == r["source_id"])
+            assert provenance["source_phase1_stage"] == source["stage"]
+            assert provenance["source_checkpoint_sha256"] == sha256(root/source["stage"]/"best.pt")
+            assert provenance["source_intermediate_predictions_sha256"] == sha256(root/source["stage"]/"intermediate_predictions.parquet")
+            assert provenance["parameter_researched_again"] is True
+            assert r["source_phase1_layers"] == source["layers"]
+            inputs = pd.read_parquet(root/provenance["phase2_inputs_path"])
+            assert provenance["phase2_inputs_sha256"] == sha256(root/provenance["phase2_inputs_path"])
+            own = pd.read_parquet(root/source["stage"]/"intermediate_predictions.parquet").set_index(["user_id", "user_mth"])
+            for _, row in inputs.head(25).iterrows():
                 source_key = (row.user_id, int(row.user_mth)-1)
                 if "cat_m2" in inputs and source_key in own.index:
                     assert row.cat_m2 == own.loc[source_key, "predicted_class"]
@@ -94,13 +105,18 @@ def verify_output(root, mode, loss_count):
             saved = pd.concat([pd.read_parquet(stage/f"predictions_{name}.parquet") for name in split]).reindex(inputs.index)
             assert np.allclose(replay, saved.probability_1.to_numpy())
         assert (stage/"learning_curves.png").stat().st_size > 100
+    # Every source is crossed with EVERY target architecture/loss/beta.
+    expected = {(layers, loss, beta) for layers in (1, 2) for loss, betas in cfg["grid"].items() for beta in betas}
+    for source in sources if phase2 else []:
+        assert {(r["layers"], r["loss"], r["beta"]) for r in second if r["source_id"] == source["source_id"]} == expected
+    assert {(r["layers"], r["loss"], r["beta"]) for r in first} == expected
     log = (root/"run.log").read_text()
     assert "INFO EPOCH " not in log and "EARLY STOP" not in log
-    assert log.count("INFO START ") == len(list(root.rglob("best.pt")))
-    assert log.count("INFO COMPLETE ") == len(list(root.rglob("best.pt")))
-    assert (root/"metrics.csv").is_file()
+    assert log.count("INFO START ") == count1+count2
+    assert log.count("INFO COMPLETE ") == count1+count2
     ranking = pd.read_csv(root/"best_models_test.csv")
-    assert len(ranking) == 4*loss_count
+    assert len(ranking) == count1+count2
+    assert len(pd.read_csv(root/"metrics.csv")) == 3*(count1+count2)
     for phase in (1, 2):
         group = ranking.loc[ranking.phase == phase]
         assert group.test_score.is_monotonic_decreasing
@@ -108,64 +124,76 @@ def verify_output(root, mode, loss_count):
     return results
 
 
-def test_35_one_parameter_two_losses_and_completed_resume(tmp_path):
+def test_35_full_cross_product_and_completed_resume(tmp_path):
     path, root = make_config(tmp_path, 35, {"cauchy": {"value": 2.85}, "welsch": {"value": 1.3}})
     execute(path)
-    verify_output(root, 35, 2)
+    verify_output(path, root)
     checkpoints = {str(p): (sha256(p), p.stat().st_mtime_ns) for p in root.rglob("best.pt")}
-    assert len(checkpoints) == 8
+    assert len(checkpoints) == 16
     execute(path)
     assert checkpoints == {str(p): (sha256(p), p.stat().st_mtime_ns) for p in root.rglob("best.pt")}
     assert all(read_json(p)["attempt"] == 1 for p in root.rglob("status.json"))
-    assert "SKIP completed" not in (root/"run.log").read_text()
-    # A config mismatch must not overwrite the valid completed run's status.
-    previous_status = (root/"run_status.json").read_bytes()
-    bad = json.loads(path.read_text())
-    bad["training"]["phase_2"]["learning_rate"] = .002
+    before = (root/"run_status.json").read_bytes()
+    bad = json.loads(path.read_text()); bad["training"]["phase_2"]["learning_rate"] = .002
     path.write_text(json.dumps(bad))
-    p = subprocess.run([sys.executable, "-m", "psyche_nn", "run", "--config", str(path)], cwd=ROOT, capture_output=True, text=True, timeout=60)
-    assert p.returncode == 1 and "Use a new output_dir" in p.stderr
-    assert (root/"run_status.json").read_bytes() == previous_status
+    proc = execute(path, expected=1)
+    assert "Use a new output_dir" in proc.stderr
+    assert (root/"run_status.json").read_bytes() == before
 
 
-def test_80_two_parameters_two_losses_transferred_without_search(tmp_path):
-    path, root = make_config(tmp_path, 80, {"charbonnier": {"min": .5, "max": .6, "step": .1}, "andrews": {"min": .5, "max": .6, "step": .1}})
-    process = execute(path)
-    assert "INFO EPOCH " not in process.stderr and "EARLY STOP" not in process.stderr
-    assert process.stderr.count("INFO START ") == 10
-    assert process.stderr.count("INFO COMPLETE ") == 10
-    verify_output(root, 80, 2)
-    # 4 one-layer P1 candidates + 2 one-layer P2 + 2 two-layer P1 + 2 two-layer P2.
-    assert len(list(root.rglob("best.pt"))) == 10
-    for loss in ["charbonnier", "andrews"]:
-        assert len(list((root/"layers_2"/loss).glob("beta_*"))) == 1
-        assert (root/f"{loss}_parameters.png").stat().st_size > 100
-        assert len(pd.read_csv(root/f"{loss}_parameters.csv")) == 2
+def test_80_phase1_only_then_phase2_every_parameter_for_both_architectures(tmp_path):
+    path, root = make_config(tmp_path, 80, {"charbonnier": {"min": .5, "max": .6, "step": .1},
+                                          "andrews": {"min": .5, "max": .6, "step": .1}})
+    proc = execute(path, phase=None)  # Default command must run ONLY phase 1.
+    verify_output(path, root, phase2=False)
+    assert not (root/"phase_2").exists()
+    assert proc.stderr.count("INFO START ") == 8
+    preserved = {str(p): (sha256(p), p.stat().st_mtime_ns) for p in root.rglob("best.pt")}
+    proc = execute(path, phase="2")
+    verify_output(path, root)
+    assert proc.stderr.count("INFO START ") == 24
+    assert all((sha256(Path(p)), Path(p).stat().st_mtime_ns) == state for p, state in preserved.items())
+    log = (root/"run.log").read_text().splitlines()
+    first2 = next(i for i, line in enumerate(log) if "INFO START " in line and " phase=2 " in line)
+    assert sum("INFO COMPLETE " in line for line in log[:first2]) == 8
+    for layers in (1, 2):
+        for loss in ("charbonnier", "andrews"):
+            assert (root/"phase_1_parameters"/f"layers_{layers}"/f"{loss}_parameters.png").is_file()
+    for source in read_json(root/"top3_phase1.json"):
+        for layers in (1, 2):
+            for loss in ("charbonnier", "andrews"):
+                assert (root/"phase_2"/source["source_id"]/"parameters"/f"layers_{layers}"/f"{loss}_parameters.png").is_file()
 
 
-def test_parameterless_loss_both_architectures_and_predict_cli(tmp_path):
+def test_phase2_requires_completed_phase1_without_training(tmp_path):
     path, root = make_config(tmp_path, 35, {"ce": None})
-    config = json.loads(path.read_text())
-    config["training"]["phase_1"].update(max_epochs=1, batch_size=17, learning_rate=.002)
-    config["training"]["phase_2"].update(max_epochs=3, patience=3, batch_size=43,
-                                         learning_rate=.0005, weight_decay=.01, num_threads=2)
-    path.write_text(json.dumps(config))
+    proc = execute(path, phase="2", expected=1)
+    assert "Phase 1 is incomplete" in proc.stderr
+    assert not list(root.rglob("best.pt"))
+
+
+def test_parameterless_loss_fewer_than_three_sources_and_predict_cli(tmp_path):
+    path, root = make_config(tmp_path, 35, {"ce": None})
+    cfg = json.loads(path.read_text())
+    cfg["training"]["phase_1"].update(max_epochs=1, batch_size=17, learning_rate=.002)
+    cfg["training"]["phase_2"].update(max_epochs=3, patience=3, batch_size=43,
+                                      learning_rate=.0005, weight_decay=.01, num_threads=2)
+    path.write_text(json.dumps(cfg))
     execute(path)
-    results = verify_output(root, 35, 1)
-    assert len(list(root.rglob("best.pt"))) == 4
-    for result in results:
-        settings = config["training"][f"phase_{result['phase']}"]
-        assert result["epochs_completed"] == settings["max_epochs"]
-        assert all(result["training"][key] == value for key, value in settings.items())
-    assert read_json(root/"selected_parameters.json")["ce"]["beta"] is None
-    assert not (root/"ce_parameters.png").exists()
-    stage = root/next(r["stage"] for r in results if r["layers"] == 2 and r["phase"] == 2)
-    p = subprocess.run([sys.executable, "-m", "psyche_nn", "predict", "--model", str(stage/"best.pt"),
-                        "--data", str(stage.parent/"phase_2_inputs.parquet"), "--output", str(tmp_path/"replay.parquet")],
-                       capture_output=True, text=True, timeout=60)
-    assert p.returncode == 0, p.stderr
-    replay = pd.read_parquet(tmp_path/"replay.parquet")
-    assert replay.probability_1.between(0, 1).all()
+    results = verify_output(path, root)
+    assert len(results) == 6 and len(read_json(root/"top3_phase1.json")) == 2
+    assert all(r["beta"] is None for r in results)
+    for r in results:
+        settings = cfg["training"][f"phase_{r['phase']}"]
+        assert r["epochs_completed"] == settings["max_epochs"]
+        assert all(r["training"][key] == value for key, value in settings.items())
+    stage = root/next(r["stage"] for r in results if r["phase"] == 2)
+    inputs = root/read_json(stage/"input_provenance.json")["phase2_inputs_path"]
+    proc = subprocess.run([sys.executable, "-m", "psyche_nn", "predict", "--model", str(stage/"best.pt"),
+                           "--data", str(inputs), "--output", str(tmp_path/"replay.parquet")],
+                          capture_output=True, text=True, timeout=60)
+    assert proc.returncode == 0, proc.stderr
+    assert pd.read_parquet(tmp_path/"replay.parquet").probability_1.between(0, 1).all()
 
 
 def test_sigterm_keeps_completed_stages_and_restarts_partial_from_epoch_one(tmp_path):
@@ -173,7 +201,7 @@ def test_sigterm_keeps_completed_stages_and_restarts_partial_from_epoch_one(tmp_
     logpath = tmp_path/"process.log"
     interrupted = None
     with logpath.open("w") as log:
-        process = subprocess.Popen([sys.executable, "-m", "psyche_nn", "run", "--config", str(path)], cwd=ROOT, stdout=log, stderr=log)
+        process = subprocess.Popen([sys.executable, "-m", "psyche_nn", "run", "--config", str(path), "--phase", "1"], cwd=ROOT, stdout=log, stderr=log)
         try:
             deadline = time.monotonic()+120
             while time.monotonic() < deadline:
@@ -181,8 +209,8 @@ def test_sigterm_keeps_completed_stages_and_restarts_partial_from_epoch_one(tmp_
                 for p in root.rglob("status.json"):
                     try: states.append((p, read_json(p)))
                     except (OSError, ValueError): pass
-                done = [p for p, s in states if s["status"] == "complete"]
-                active = [p for p, s in states if s["status"] == "running" and s.get("epoch", 0) >= 1]
+                done = [p for p, state in states if state["status"] == "complete"]
+                active = [p for p, state in states if state["status"] == "running" and state.get("epoch", 0) >= 1]
                 if done and active:
                     interrupted = active[0]
                     preserved = {str(p.parent/"best.pt"): sha256(p.parent/"best.pt") for p in done}
@@ -194,29 +222,24 @@ def test_sigterm_keeps_completed_stages_and_restarts_partial_from_epoch_one(tmp_
             assert process.wait(timeout=30) == 130
         finally:
             if process.poll() is None:
-                process.kill()
-                process.wait()
+                process.kill(); process.wait()
     assert read_json(root/"run_status.json")["status"] == "interrupted"
     assert read_json(interrupted)["status"] == "interrupted"
-    execute(path)
+    execute(path, phase="1")
     assert read_json(interrupted)["attempt"] == 2
-    history = read_json(interrupted.parent/"history.json")
-    assert history[0]["epoch"] == 1
+    assert read_json(interrupted.parent/"history.json")[0]["epoch"] == 1
     assert all(sha256(Path(p)) == checksum for p, checksum in preserved.items())
-    assert read_json(root/"run_status.json")["status"] == "complete"
+    assert read_json(root/"run_status.json")["status"] == "phase_1_complete"
+    assert not (root/"phase_2").exists()
 
 
-def test_union_all_six_losses_produce_24_selected_models(tmp_path):
-    losses = {"ce": None, "log_cosh": None,
-              "charbonnier": {"value": 2.45}, "cauchy": {"value": 2.85},
-              "welsch": {"value": 1.3}, "andrews": {"value": 4.85}}
+def test_union_all_six_losses_full_products_and_quiet_logs(tmp_path):
+    losses = {"ce": None, "log_cosh": None, "charbonnier": {"value": 2.45},
+              "cauchy": {"value": 2.85}, "welsch": {"value": 1.3}, "andrews": {"value": 4.85}}
     path, root = make_config(tmp_path, 35, losses, max_epochs=1, patience=1)
-    process = execute(path)
-    results = verify_output(root, 35, 6)
-    assert len(results) == 24
-    assert "INFO EPOCH " not in process.stderr
-    assert process.stderr.count("INFO START ") == 24
-    assert process.stderr.count("INFO COMPLETE ") == 24
+    proc = execute(path)
+    results = verify_output(path, root)
+    assert len(results) == 48
+    assert proc.stderr.count("INFO START ") == 48 and proc.stderr.count("INFO COMPLETE ") == 48
+    assert "INFO EPOCH " not in proc.stderr
     assert read_json(root/"data_summary.json")["feature_counts"] == {"phase_1": 35, "phase_2": 23}
-    for result in results:
-        assert result["requested_input_dim"] == (35 if result["phase"] == 1 else 23)

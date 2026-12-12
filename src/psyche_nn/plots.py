@@ -32,7 +32,7 @@ def learning_curves(stage):
     plt.close(fig)
 
 
-def parameter_curves(root, name, candidates):
+def parameter_curves(root, name, candidates, phase=1, layers=1):
     root = Path(root)
     rows = [{"beta": beta, **{k: v for k, v in result["metrics"]["validation"].items() if not isinstance(v, list)}}
             for beta, result in candidates]
@@ -40,11 +40,12 @@ def parameter_curves(root, name, candidates):
     if len(candidates) < 2:
         return  # A constant has no parameter-dependence curve.
     rows.sort(key=lambda r: r["beta"])
-    keys = ["kappa", "balanced_accuracy", "macro_f1", "weighted_f1", "adjacent_accuracy"]
+    keys = (["kappa", "balanced_accuracy", "macro_f1", "weighted_f1", "adjacent_accuracy"] if phase == 1
+            else ["auprc", "roc_auc", "sensitivity", "specificity", "binary_f1"])
     fig, ax = plt.subplots(figsize=(8, 5))
     for key in keys:
         ax.plot([r["beta"] for r in rows], [r[key] for r in rows], marker="o", label=key)
-    ax.set(xlabel="loss parameter beta", ylabel="validation metric", title=f"1 hidden layer, phase 1: {name}")
+    ax.set(xlabel="loss parameter beta", ylabel="validation metric", title=f"{layers} hidden layer(s), phase {phase}: {name}")
     ax.legend()
     ax.grid(alpha=.3)
     fig.tight_layout()

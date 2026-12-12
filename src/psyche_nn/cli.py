@@ -12,8 +12,10 @@ from .config import load_config
 def main(argv=None):
     parser = argparse.ArgumentParser(description="PSYCHE-D neural-network experiments")
     commands = parser.add_subparsers(dest="command", required=True)
-    run_parser = commands.add_parser("run", help="Run or resume all architectures and both phases")
+    run_parser = commands.add_parser("run", help="Run phase 1, then optionally the phase-2 full grid for its test-top-three sources")
     run_parser.add_argument("--config", default="configs/default.json")
+    run_parser.add_argument("--phase", choices=["1", "2", "all"], default="1",
+                            help="1: phase 1 only (default); 2: phase 2 from completed phase 1; all: both sequentially")
     run_parser.add_argument("--output", help="Override output_dir (fresh directory for a changed config)")
     infer = commands.add_parser("predict", help="Predict from a best.pt, without fitting anything")
     infer.add_argument("--model", required=True)
@@ -35,7 +37,7 @@ def main(argv=None):
             config = load_config(args.config)
             if args.output:
                 config["output_dir"] = str(Path(args.output).resolve())
-            run(config)
+            run(config, phase=args.phase)
         elif args.command == "summarize":
             from .reporting import write_test_ranking
             path = write_test_ranking(args.output)

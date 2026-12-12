@@ -56,3 +56,20 @@ def test_empty_or_duplicate_results_rejected(tmp_path):
          "stage": "example", "metrics": {"test": {"kappa": .3}}}
     with pytest.raises(ValueError, match="duplicate"):
         write_test_ranking(tmp_path, [r, r])
+
+
+
+def test_ranking_distinguishes_source_and_beta_in_full_phase2_grid(tmp_path):
+    rows = []
+    for source in ("source_01", "source_02", "source_03"):
+        for beta in (.5, .6):
+            rows.append({"phase": 2, "layers": 1, "loss": "andrews", "beta": beta,
+                         "best_epoch": 1, "source_id": source, "source_phase1_loss": "ce",
+                         "stage": f"{source}/andrews/{beta}", "metrics": {"test": {"auprc": beta}}})
+    write_test_ranking(tmp_path, rows)
+    table = pd.read_csv(tmp_path/"best_models_test.csv")
+    assert len(table) == 6
+    assert not table.duplicated(["source_id", "layers", "loss", "beta"]).any()
+    for _, group in table.groupby("source_id"):
+        assert group.rank_in_source.tolist() == [1, 2]
+        assert group.beta.tolist() == [.6, .5]

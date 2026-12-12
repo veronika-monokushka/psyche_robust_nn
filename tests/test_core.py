@@ -214,7 +214,7 @@ def test_union_of_author_five_seed_lists_and_all_configs():
         assert len(expected) == (35 if phase == 1 else 23)
     for path in (ROOT/"configs").glob("*.json"):
         load_config(path)
-    for filename, mode in [("grid_28.json", 35), ("grid_80.json", 80)]:
+    for filename, mode in [("grid_35.json", 35), ("grid_80.json", 80)]:
         cfg = load_config(ROOT/"configs"/filename)
         assert cfg["n_features"] == mode
         assert set(cfg["losses"]) == LOSS_NAMES
@@ -238,3 +238,14 @@ def test_andrews_cutoff_values_and_gradients():
                              np.sin(r.detach().numpy()/beta), 0.)
     np.testing.assert_allclose(grad.numpy(), expected_grad, atol=1e-14)
     assert torch.autograd.gradcheck(lambda z: residual_loss(z, "andrews", beta), (r,))
+
+
+
+def test_top_three_phase1_selection_uses_test_kappa_and_stable_ties():
+    from psyche_nn.pipeline import select_top_phase1
+    rows = [{"name": str(i), "metrics": {"test": {"kappa": value}, "validation": {"kappa": 1-value}}}
+            for i, value in enumerate([.1, .6, .2, .5, .6])]
+    assert [r["name"] for r in select_top_phase1(rows)] == ["1", "4", "3"]
+    assert len(select_top_phase1(rows[:2])) == 2
+    with pytest.raises(ValueError, match="finite"):
+        select_top_phase1([{"metrics": {"test": {"kappa": None}}}])
