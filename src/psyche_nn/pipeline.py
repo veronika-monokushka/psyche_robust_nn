@@ -16,6 +16,7 @@ from .config import HIDDEN
 from .data import feature_columns, get_splits, load_data, phase2_frame, split_frames
 from .plots import learning_curves, parameter_curves
 from .training import fit_stage
+from .reporting import write_test_ranking
 
 LOG = logging.getLogger("psyche_nn")
 
@@ -158,6 +159,7 @@ def _run(config, root, context):
                          "split": split, "best_epoch": result["best_epoch"],
                          **{k: v for k, v in metrics.items() if not isinstance(v, list)}})
     atomic_write(root/"metrics.csv", lambda p: pd.DataFrame(flat).to_csv(p, index=False))
+    write_test_ranking(root, results)
     write_json(root/"run_status.json", {"status": "complete", "stages_in_summary": len(results), "time": time.time()})
     LOG.info("RUN COMPLETE output=%s", root)
     return results

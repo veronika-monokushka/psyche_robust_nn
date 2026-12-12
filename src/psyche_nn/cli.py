@@ -20,6 +20,8 @@ def main(argv=None):
     infer.add_argument("--data", required=True)
     infer.add_argument("--output", required=True)
     infer.add_argument("--batch-size", type=int, default=512)
+    summarize = commands.add_parser("summarize", help="Rank saved models by test metrics without training")
+    summarize.add_argument("--output", required=True, help="Existing experiment output directory")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     logging.captureWarnings(True)
@@ -34,6 +36,10 @@ def main(argv=None):
             if args.output:
                 config["output_dir"] = str(Path(args.output).resolve())
             run(config)
+        elif args.command == "summarize":
+            from .reporting import write_test_ranking
+            path = write_test_ranking(args.output)
+            log.info("Saved test ranking to %s", path)
         else:
             from .training import load_predictor, predict_tensor, prediction_frame
             if args.batch_size < 1:

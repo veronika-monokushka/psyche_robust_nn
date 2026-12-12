@@ -96,6 +96,12 @@ def verify_output(root, mode, loss_count):
         assert (stage/"learning_curves.png").stat().st_size > 100
     assert "EPOCH" in (root/"run.log").read_text()
     assert (root/"metrics.csv").is_file()
+    ranking = pd.read_csv(root/"best_models_test.csv")
+    assert len(ranking) == 4*loss_count
+    for phase in (1, 2):
+        group = ranking.loc[ranking.phase == phase]
+        assert group.test_score.is_monotonic_decreasing
+        assert group.rank_in_phase.tolist() == list(range(1, len(group)+1))
     return results
 
 
