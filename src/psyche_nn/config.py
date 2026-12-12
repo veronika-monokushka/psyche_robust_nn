@@ -1,0 +1,93 @@
+"""Strict experiment configuration; architecture selection is deliberately absent."""
+from decimal import Decimal
+import json
+import math
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+LOSS_NAMES = {"ce", "log_cosh", "charbonnier", "cauchy", "welsch"}
+DEFAULT_TRAINING = {
+    "batch_size": 32, "max_epochs": 300, "patience": 20,
+    "learning_rate": 0.001, "weight_decay": 0.0, "device": "cpu", "num_threads": 1,
+}
+HIDDEN = {
+    28: {1: {1: [16], 2: [8]}, 2: {1: [16, 8], 2: [8, 4]}},
+    80: {1: {1: [64], 2: [32]}, 2: {1: [64, 32], 2: [32, 16]}},
+}
+
+
+def positive_int(x, name):
+    if type(x) is not int or x < 1:
+        raise ValueError(f"{name} must be a positive integer")
+
+
+def parameters(name, spec):
+    if name not in LOSS_NAMES:
+        raise ValueError(f"Unknown loss: {name}")
+    if name in {"ce", "log_cosh"}:
+        if spec is not None:
+            raise ValueError(f"{name} has no parameter; use null")
+        return [None]
+    if not isinstance(spec, dict):
+        raise ValueError(f"{name}: expected {{value}} or {{min,max,step}}")
+    if set(spec) == {"value"}:
+        result = [float(spec["value"])]
+    elif set(spec) in ({"min", "max"}, {"min", "max", "step"}):
+        a, b = Decimal(str(spec["min"])), Decimal(str(spec["max"]))
+        step = Decimal(str(spec.get("step", 0.1)))
+        if not all(x.is_finite() for x in [a, b, step]) or step <= 0 or a > b:
+            raise ValueError(f"{name}: invalid finite parameter range")
+        if (b-a) % step != 0:
+            raise ValueError(f"{name}: max must lie on the inclusive grid starting at min")
+        n = int((b-a) / step) + 1
+        if n > 10000:
+            raise ValueError("Parameter grid exceeds 10000 values")
+        result = [float(a+i*step) for i in range(n)]
+    else:
+        raise ValueError(f"{name}: unsupported parameter specification")
+    if not all(math.isfinite(x) and x > 0 for x in result):
+        raise ValueError(f"{name}: beta must be finite and positive")
+    return result
+
+
+def load_config(path):
+    path = Path(path).resolve()
+    raw = json.loads(path.read_text())
+    allowed = {"data_path", "output_dir", "n_features", "seed", "training", "losses", "smoke_test"}
+    if not isinstance(raw, dict) or set(raw)-allowed:
+        raise ValueError(f"Unknown configuration keys: {set(raw)-allowed}; both architectures always run")
+    mode = raw.get("n_features", 28)
+    if type(mode) is not int or mode not in {28, 80}:
+        raise ValueError("n_features must be exactly 28 or 80")
+    seed = raw.get("seed", 9845)
+    if type(seed) is not int or not 0 <= seed < 2**32:
+        raise ValueError("seed must be an integer in [0, 2**32)")
+    training = DEFAULT_TRAINING | raw.get("training", {})
+    if set(training)-set(DEFAULT_TRAINING):
+        raise ValueError(f"Unknown training keys: {set(training)-set(DEFAULT_TRAINING)}")
+    for key in ["batch_size", "max_epochs", "patience", "num_threads"]:
+        positive_int(training[key], key)
+    for key in ["learning_rate", "weight_decay"]:
+        v = float(training[key])
+        if not math.isfinite(v) or v < 0 or (key == "learning_rate" and v == 0):
+            raise ValueError(f"Invalid {key}")
+        training[key] = v
+    if training["device"] not in {"cpu", "cuda"}:
+        raise ValueError("device must be cpu or cuda")
+    losses = raw.get("losses", {})
+    if not isinstance(losses, dict) or not losses:
+        raise ValueError("At least one loss is required")
+    grid = {name: parameters(name, spec) for name, spec in losses.items()}
+    cfg = {"data_path": str((ROOT / raw.get("data_path", "data/anon_processed_df_parquet")).resolve()),
+           "output_dir": str((ROOT / raw.get("output_dir", "outputs/default_28")).resolve()),
+           "n_features": mode, "seed": seed, "training": training, "losses": losses, "grid": grid}
+    if "smoke_test" in raw:
+        smoke = raw["smoke_test"]
+        if not isinstance(smoke, dict) or set(smoke) != {"max_participants", "test_participants", "validation_participants"}:
+            raise ValueError("smoke_test needs max_participants, test_participants, validation_participants")
+        for k, v in smoke.items():
+            positive_int(v, f"smoke_test.{k}")
+        if smoke["test_participants"] + smoke["validation_participants"] >= smoke["max_participants"]:
+            raise ValueError("Smoke test must leave training participants")
+        cfg["smoke_test"] = smoke
+    return cfg

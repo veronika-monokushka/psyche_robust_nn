@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "psyche-robust-nn"
+version = "0.1.0"
+description = "Reproducible two-phase PSYCHE-D neural-network loss experiments"
+requires-python = ">=3.12"
+dependencies = ["torch>=2.6", "numpy>=2", "pandas>=2.2", "pyarrow>=18", "scikit-learn>=1.5", "matplotlib>=3.9"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+psyche-nn = "psyche_nn.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+psyche_nn = ["features.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

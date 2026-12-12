@@ -1,0 +1,22 @@
+{
+  "data_path": "data/anon_processed_df_parquet",
+  "output_dir": "outputs/default_28",
+  "n_features": 28,
+  "seed": 9845,
+  "training": {
+    "batch_size": 32,
+    "max_epochs": 300,
+    "patience": 20,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "device": "cpu",
+    "num_threads": 1
+  },
+  "losses": {
+    "ce": null,
+    "log_cosh": null,
+    "charbonnier": {"value": 2.45},
+    "cauchy": {"value": 2.85},
+    "welsch": {"value": 1.3}
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-13",
+  "purpose": "Execution check only, not a 300-epoch experiment",
+  "output_directory": "outputs/full_data_check_final",
+  "status": {
+    "status": "complete",
+    "stages_in_summary": 20,
+    "time": 1797108004.6419935
+  },
+  "data_summary": {
+    "mode": "full_data",
+    "monthly_rows": 29539,
+    "reference_rows": 10866,
+    "participants": 4036,
+    "splits": {
+      "train": {
+        "participants": 2589,
+        "reference_rows": 6988,
+        "phase1_class_counts": {
+          "0.0": 2633,
+          "1.0": 2101,
+          "2.0": 1253,
+          "3.0": 654,
+          "4.0": 347
+        },
+        "phase2_positive_count": 1497
+      },
+      "validation": {
+        "participants": 647,
+        "reference_rows": 1665,
+        "phase1_class_counts": {
+          "0.0": 663,
+          "1.0": 494,
+          "2.0": 320,
+          "3.0": 126,
+          "4.0": 62
+        },
+        "phase2_positive_count": 320
+      },
+      "test": {
+        "participants": 800,
+        "reference_rows": 2213,
+        "phase1_class_counts": {
+          "0.0": 906,
+          "1.0": 625,
+          "2.0": 368,
+          "3.0": 201,
+          "4.0": 113
+        },
+        "phase2_positive_count": 435
+      }
+    }
+  },
+  "configuration": {
+    "data_path": "/home/veronika/Diplom/psyche_robust_nn/data/anon_processed_df_parquet",
+    "output_dir": "/home/veronika/Diplom/psyche_robust_nn/outputs/full_data_check_final",
+    "n_features": 28,
+    "seed": 9845,
+    "training": {
+      "batch_size": 32,
+      "max_epochs": 2,
+      "patience": 2,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0,
+      "device": "cpu",
+      "num_threads": 1
+    },
+    "losses": {
+      "ce": null,
+      "log_cosh": null,
+      "charbonnier": {
+        "value": 2.45
+      },
+      "cauchy": {
+        "value": 2.85
+      },
+      "welsch": {
+        "value": 1.3
+      }
+    },
+    "grid": {
+      "ce": [
+        null
+      ],
+      "log_cosh": [
+        null
+      ],
+      "charbonnier": [
+        2.45
+      ],
+      "cauchy": [
+        2.85
+      ],
+      "welsch": [
+        1.3
+      ]
+    }
+  },
+  "completed_models": 20,
+  "verified_stage_artifacts": true,
+  "manifest_fingerprint": "ff87cc8d5d27c38a6a22025d0c0ee9747e22e96bd7486abda8b10835b09360ce",
+  "test_result": "11 passed in 68.03s",
+  "source_sha256": {
+    "__init__.py": "814a7bd2dbc43b0073872d4da1b7378f41d7672ea674d3d0ba7a19f5185682fa",
+    "__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "artifacts.py": "8d966e7223ce6176173f4b74733354f9d598e10d9d7896e878d2add24d3cf0ec",
+    "cli.py": "f89da1139bd127c343bd026d2569284ef5984b8347e56590821afcef532818f3",
+    "config.py": "9f3517cf5e6c33c60935c20795c77b5d0a2632b601d4ebff7f0b60fcbbf5767a",
+    "data.py": "4892e2bd2d824c49ffa9d8e047c354fd2eb17724d0e26c7c1a5d6791a6a2e646",
+    "losses.py": "81cd15fbf33c8ca552d1ae2a6d6cd47c4b39d619803b9d602c9cacbd68405f43",
+    "metrics.py": "7c126a320a26383299e42ff2f8835fd24e60d98c9b3b37c01b87bc508376a4f6",
+    "model.py": "fecff6ea96fa12fa3a05c20dfcea777166d63f9652c4327dc7f5d67b59e15e18",
+    "pipeline.py": "bd6c661b57852b80ac968dae3467497a9a46200358394a6bd2b8a66a5f55e7e3",
+    "plots.py": "9ffd428d96e3a528baea68cdf54de0a304cd0d94b6c5acffbde682565c3dac2e",
+    "training.py": "470685b816055fa39400d14f326a734c2a7452060f9b18ae2bb5af4da0f154bf",
+    "features.json": "d2189f9773ff0a5662de7527ded344f841a3dd5e6816c7ffbd03224b9ef57e6d"
+  },
+  "dataset_sha256": "4bf1d7622d947f5bb62067c91789e1ef5de0411f439a772b8a7941282cc1cd78"
+}

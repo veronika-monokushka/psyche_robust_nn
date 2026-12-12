@@ -1,0 +1,15 @@
+{
+  "data_path": "data/anon_processed_df_parquet",
+  "output_dir": "outputs/smoke_all_losses",
+  "n_features": 28,
+  "seed": 9845,
+  "training": {"batch_size": 32, "max_epochs": 2, "patience": 2, "learning_rate": 0.001, "num_threads": 1},
+  "losses": {
+    "ce": null,
+    "log_cosh": null,
+    "charbonnier": {"value": 2.45},
+    "cauchy": {"value": 2.85},
+    "welsch": {"value": 1.3}
+  },
+  "smoke_test": {"max_participants": 128, "test_participants": 24, "validation_participants": 20}
+}
