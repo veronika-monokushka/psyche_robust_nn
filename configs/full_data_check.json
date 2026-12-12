@@ -4,13 +4,24 @@
   "n_features": 28,
   "seed": 9845,
   "training": {
-    "batch_size": 32,
-    "max_epochs": 2,
-    "patience": 2,
-    "learning_rate": 0.001,
-    "weight_decay": 0.0,
-    "device": "cpu",
-    "num_threads": 1
+    "phase_1": {
+      "batch_size": 32,
+      "max_epochs": 2,
+      "patience": 2,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0,
+      "device": "cpu",
+      "num_threads": 1
+    },
+    "phase_2": {
+      "batch_size": 32,
+      "max_epochs": 2,
+      "patience": 2,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0,
+      "device": "cpu",
+      "num_threads": 1
+    }
   },
   "losses": {
     "ce": null,

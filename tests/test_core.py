@@ -122,9 +122,76 @@ def test_early_stopping_restores_first_best_epoch(tmp_path):
                                       "x": np.arange(10)/10,
                                       "phq9_cat_end": np.tile(np.arange(5), 2)},
                                      index=[f"{split}{i}_3" for i in range(10)])
-    cfg = {"seed": 9845, "training": DEFAULT_TRAINING | {"max_epochs": 6, "patience": 1, "learning_rate": 1e-12}}
+    cfg = {"seed": 9845, "training": {"phase_1": DEFAULT_TRAINING | {"max_epochs": 6, "patience": 1, "learning_rate": 1e-12}}}
     result = fit_stage(tmp_path/"phase_1", frames, ["x"], 1, [4], "ce", None, cfg)
     assert result["best_epoch"] == 1
     assert result["epochs_completed"] == 2
     _, _, checkpoint = load_predictor(tmp_path/"phase_1/best.pt")
     assert checkpoint["best_epoch"] == 1
+
+
+def test_training_settings_are_validated_independently_for_each_phase(tmp_path):
+    from psyche_nn.config import DEFAULT_TRAINING
+    p = tmp_path/"config.json"
+    raw = {"losses": {"ce": None}, "training": {
+        "phase_1": {"batch_size": 7, "learning_rate": .02},
+        "phase_2": {"max_epochs": 11, "num_threads": 2}}}
+    p.write_text(json.dumps(raw))
+    cfg = load_config(p)
+    assert cfg["training"]["phase_1"] == DEFAULT_TRAINING | raw["training"]["phase_1"]
+    assert cfg["training"]["phase_2"] == DEFAULT_TRAINING | raw["training"]["phase_2"]
+    for invalid in [{"batch_size": 32}, {"phase_3": {}}, {"phase_2": None},
+                    {"phase_2": {"batch_size": 0}}, {"phase_1": {"device": "other"}},
+                    {"phase_2": {"unknown": 1}}]:
+        raw["training"] = invalid
+        p.write_text(json.dumps(raw))
+        with pytest.raises(ValueError):
+            load_config(p)
+
+
+def test_each_stage_uses_its_phase_optimizer_batches_epochs_and_threads(tmp_path, monkeypatch):
+    import torch
+    from psyche_nn import training
+    from psyche_nn.config import DEFAULT_TRAINING
+    frames = {split: pd.DataFrame({"user_id": [f"{split}{i}" for i in range(10)],
+                                   "x": np.arange(10)/10, "phq9_cat_end": np.tile(np.arange(5), 2),
+                                   "target": np.tile([0, 1], 5)},
+                                  index=[f"{split}{i}_3" for i in range(10)])
+              for split in ["train", "validation", "test"]}
+    settings = {
+        "phase_1": DEFAULT_TRAINING | {"batch_size": 3, "max_epochs": 1, "patience": 5,
+                                        "learning_rate": .002, "weight_decay": .1, "num_threads": 1},
+        "phase_2": DEFAULT_TRAINING | {"batch_size": 7, "max_epochs": 2, "patience": 6,
+                                        "learning_rate": .004, "weight_decay": .2, "num_threads": 2}}
+    cfg = {"seed": 9845, "training": settings}
+    actual_adam, actual_loss, actual_threads = torch.optim.Adam, training.loss_value, torch.set_num_threads
+    optimizers, batches, threads = [], [], []
+
+    def adam(*args, **kwargs):
+        optimizers.append(kwargs)
+        return actual_adam(*args, **kwargs)
+
+    def loss(logits, *args, **kwargs):
+        if logits.requires_grad:
+            batches.append(len(logits))
+        return actual_loss(logits, *args, **kwargs)
+
+    def set_threads(n):
+        threads.append(n)
+        actual_threads(n)
+
+    monkeypatch.setattr(torch.optim, "Adam", adam)
+    monkeypatch.setattr(training, "loss_value", loss)
+    monkeypatch.setattr(torch, "set_num_threads", set_threads)
+    try:
+        for phase in (1, 2):
+            start = len(batches)
+            result = training.fit_stage(tmp_path/f"phase_{phase}", frames, ["x"], phase, [4], "ce", None, cfg)
+            expected = settings[f"phase_{phase}"]
+            assert result["training"] == expected
+            assert result["epochs_completed"] == expected["max_epochs"]
+            assert optimizers[-1] == {"lr": expected["learning_rate"], "weight_decay": expected["weight_decay"]}
+            assert threads[-1] == expected["num_threads"]
+            assert batches[start:] == ([3, 3, 3, 1] if phase == 1 else [7, 3, 7, 3])
+    finally:
+        actual_threads(1)

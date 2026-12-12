@@ -62,18 +62,27 @@ def load_config(path):
     seed = raw.get("seed", 9845)
     if type(seed) is not int or not 0 <= seed < 2**32:
         raise ValueError("seed must be an integer in [0, 2**32)")
-    training = DEFAULT_TRAINING | raw.get("training", {})
-    if set(training)-set(DEFAULT_TRAINING):
-        raise ValueError(f"Unknown training keys: {set(training)-set(DEFAULT_TRAINING)}")
-    for key in ["batch_size", "max_epochs", "patience", "num_threads"]:
-        positive_int(training[key], key)
-    for key in ["learning_rate", "weight_decay"]:
-        v = float(training[key])
-        if not math.isfinite(v) or v < 0 or (key == "learning_rate" and v == 0):
-            raise ValueError(f"Invalid {key}")
-        training[key] = v
-    if training["device"] not in {"cpu", "cuda"}:
-        raise ValueError("device must be cpu or cuda")
+    training_raw = raw.get("training", {})
+    if not isinstance(training_raw, dict) or set(training_raw)-{"phase_1", "phase_2"}:
+        raise ValueError("training must contain phase_1 and/or phase_2 settings")
+    training = {}
+    for phase in ("phase_1", "phase_2"):
+        overrides = training_raw.get(phase, {})
+        if not isinstance(overrides, dict):
+            raise ValueError(f"training.{phase} must be an object")
+        settings = DEFAULT_TRAINING | overrides
+        if set(settings)-set(DEFAULT_TRAINING):
+            raise ValueError(f"Unknown settings keys: {set(settings)-set(DEFAULT_TRAINING)}")
+        for key in ["batch_size", "max_epochs", "patience", "num_threads"]:
+            positive_int(settings[key], key)
+        for key in ["learning_rate", "weight_decay"]:
+            v = float(settings[key])
+            if not math.isfinite(v) or v < 0 or (key == "learning_rate" and v == 0):
+                raise ValueError(f"Invalid {key}")
+            settings[key] = v
+        if settings["device"] not in {"cpu", "cuda"}:
+            raise ValueError("device must be cpu or cuda")
+        training[phase] = settings
     losses = raw.get("losses", {})
     if not isinstance(losses, dict) or not losses:
         raise ValueError("At least one loss is required")

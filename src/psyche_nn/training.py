@@ -97,7 +97,8 @@ def fit_stage(path, frames, columns, phase, hidden, loss_name, beta, config, int
 
 def _fit_stage(path, frames, columns, phase, hidden, loss_name, beta, config, intermediate_frame, status):
     seed = config["seed"]
-    settings = config["training"]
+    settings = config["training"][f"phase_{phase}"]
+    torch.set_num_threads(settings["num_threads"])
     device = settings["device"]
     seed_everything(seed)
     target = "phq9_cat_end" if phase == 1 else "target"
@@ -190,7 +191,7 @@ def _fit_stage(path, frames, columns, phase, hidden, loss_name, beta, config, in
               "dropped_columns": prep.state["dropped_columns"], "best_epoch": checkpoint["best_epoch"],
               "primary_metric": primary, "best_validation_metric": checkpoint["best_validation_metric"],
               "epochs_completed": len(history), "attempt": status["attempt"],
-              "metrics": metrics_by_split, "training_seconds": time.monotonic()-started}
+              "metrics": metrics_by_split, "training": dict(settings), "training_seconds": time.monotonic()-started}
     write_json(path/"result.json", result)
     artifacts += ["result.json", "history.csv"]
     status.update(status="complete", completed_at=time.time(), artifacts=complete_artifacts(path, artifacts))

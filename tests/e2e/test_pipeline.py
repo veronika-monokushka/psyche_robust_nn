@@ -21,8 +21,9 @@ from psyche_nn.training import load_predictor, predict_tensor
 def make_config(tmp_path, mode, losses, max_epochs=2, patience=2):
     config = {"data_path": str(ROOT/"data/anon_processed_df_parquet"), "output_dir": str(tmp_path/"output"),
               "n_features": mode, "seed": 9845,
-              "training": {"batch_size": 32, "max_epochs": max_epochs, "patience": patience,
-                           "learning_rate": .001, "num_threads": 1},
+              "training": {phase: {"batch_size": 32, "max_epochs": max_epochs, "patience": patience,
+                                    "learning_rate": .001, "num_threads": 1}
+                           for phase in ("phase_1", "phase_2")},
               "losses": losses,
               "smoke_test": {"max_participants": 128, "test_participants": 24, "validation_participants": 20}}
     path = tmp_path/"config.json"
@@ -111,7 +112,7 @@ def test_28_one_parameter_two_losses_and_completed_resume(tmp_path):
     # A config mismatch must not overwrite the valid completed run's status.
     previous_status = (root/"run_status.json").read_bytes()
     bad = json.loads(path.read_text())
-    bad["training"]["learning_rate"] = .002
+    bad["training"]["phase_2"]["learning_rate"] = .002
     path.write_text(json.dumps(bad))
     p = subprocess.run([sys.executable, "-m", "psyche_nn", "run", "--config", str(path)], cwd=ROOT, capture_output=True, text=True, timeout=60)
     assert p.returncode == 1 and "Use a new output_dir" in p.stderr
@@ -132,9 +133,18 @@ def test_80_two_parameters_two_losses_transferred_without_search(tmp_path):
 
 def test_parameterless_loss_both_architectures_and_predict_cli(tmp_path):
     path, root = make_config(tmp_path, 28, {"ce": None})
+    config = json.loads(path.read_text())
+    config["training"]["phase_1"].update(max_epochs=1, batch_size=17, learning_rate=.002)
+    config["training"]["phase_2"].update(max_epochs=3, patience=3, batch_size=43,
+                                         learning_rate=.0005, weight_decay=.01, num_threads=2)
+    path.write_text(json.dumps(config))
     execute(path)
     results = verify_output(root, 28, 1)
     assert len(list(root.rglob("best.pt"))) == 4
+    for result in results:
+        settings = config["training"][f"phase_{result['phase']}"]
+        assert result["epochs_completed"] == settings["max_epochs"]
+        assert all(result["training"][key] == value for key, value in settings.items())
     assert read_json(root/"selected_parameters.json")["ce"]["beta"] is None
     assert not (root/"ce_parameters.png").exists()
     stage = root/next(r["stage"] for r in results if r["layers"] == 2 and r["phase"] == 2)

@@ -88,9 +88,9 @@ def _run(config, root, context):
     write_json(root/"config.resolved.json", config)
     write_json(root/"run_status.json", {"status": "running", "time": time.time()})
     LOG.info("RUN mode=%s n_features=%s seed=%s", signature["mode"], config["n_features"], config["seed"])
-    torch.set_num_threads(config["training"]["num_threads"])
-    if config["training"]["device"] == "cuda" and not torch.cuda.is_available():
-        raise ValueError("CUDA requested but unavailable")
+    for phase, settings in config["training"].items():
+        if settings["device"] == "cuda" and not torch.cuda.is_available():
+            raise ValueError(f"CUDA requested for {phase} but unavailable")
     data = load_data(config["data_path"], config.get("smoke_test"), config["seed"])
     splits = get_splits(data, root, config["seed"], config.get("smoke_test"))
     reference = data.loc[data.ref_label].copy()
