@@ -1,12 +1,12 @@
 {
   "data_path": "data/anon_processed_df_parquet",
-  "output_dir": "outputs/grid_28",
-  "n_features": 28,
+  "output_dir": "outputs/grid_35_500",
+  "n_features": 35,
   "seed": 9845,
   "training": {
     "phase_1": {
       "batch_size": 32,
-      "max_epochs": 300,
+      "max_epochs": 500,
       "patience": 20,
       "learning_rate": 0.001,
       "weight_decay": 0.0,
@@ -15,7 +15,7 @@
     },
     "phase_2": {
       "batch_size": 32,
-      "max_epochs": 300,
+      "max_epochs": 500,
       "patience": 20,
       "learning_rate": 0.001,
       "weight_decay": 0.0,
@@ -27,18 +27,23 @@
     "ce": null,
     "log_cosh": null,
     "charbonnier": {
-      "min": 2.2,
-      "max": 2.7,
+      "min": 1.8,
+      "max": 4.3,
       "step": 0.1
     },
     "cauchy": {
-      "min": 2.4,
-      "max": 3.3,
+      "min": 2.6,
+      "max": 6.2,
       "step": 0.1
     },
     "welsch": {
-      "min": 0.5,
-      "max": 2.1,
+      "min": 1.3,
+      "max": 4.2,
+      "step": 0.1
+    },
+    "andrews": {
+      "min": 3.7,
+      "max": 6.0,
       "step": 0.1
     }
   }

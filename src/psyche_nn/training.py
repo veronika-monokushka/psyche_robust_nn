@@ -70,7 +70,7 @@ def _eval_loss(model, x, y, weights, phase, loss_name, beta, batch_size, device)
 def fit_stage(path, frames, columns, phase, hidden, loss_name, beta, config, intermediate_frame=None):
     path = Path(path)
     if completed(path):
-        LOG.info("SKIP completed %s", path)
+        LOG.debug("SKIP completed %s", path)
         return read_json(path/"result.json")
     attempt = 1
     if path.exists():
@@ -79,13 +79,14 @@ def fit_stage(path, frames, columns, phase, hidden, loss_name, beta, config, int
         except (OSError, ValueError):
             pass
         # A partial model is never continued from its last epoch.
-        LOG.info("RESTART from epoch 1: %s", path)
+        LOG.debug("RESTART from epoch 1: %s", path)
         shutil.rmtree(path)
     path.mkdir(parents=True)
     status = {"status": "running", "attempt": attempt, "phase": phase, "loss": loss_name,
               "beta": beta, "hidden": hidden, "epoch": 0, "started_at": time.time()}
     write_json(path/"status.json", status)
-    LOG.info("START %s phase=%s loss=%s beta=%s hidden=%s attempt=%s", path, phase, loss_name, beta, hidden, attempt)
+    LOG.info("START %s phase=%s loss=%s beta=%s features=%d hidden=%s attempt=%s",
+             path, phase, loss_name, beta, len(columns), hidden, attempt)
     try:
         result = _fit_stage(path, frames, columns, phase, hidden, loss_name, beta, config, intermediate_frame, status)
         return result
@@ -164,10 +165,7 @@ def _fit_stage(path, frames, columns, phase, hidden, loss_name, beta, config, in
         write_json(path/"history.json", history)
         status.update(epoch=epoch, best_epoch=best_epoch, best_validation_metric=best)
         write_json(path/"status.json", status)
-        LOG.info("EPOCH %s epoch=%d train_loss=%.8f validation_loss=%.8f validation=%s%s",
-                 path.name, epoch, row["train_loss"], row["validation_loss"], json.dumps(metrics), " BEST" if improved else "")
         if stale >= settings["patience"]:
-            LOG.info("EARLY STOP %s epoch=%d best_epoch=%d", path, epoch, best_epoch)
             break
     # No final-epoch refit: load the actual validation-best weights from disk.
     model, prep, checkpoint = load_predictor(path/"best.pt", device)
@@ -196,5 +194,6 @@ def _fit_stage(path, frames, columns, phase, hidden, loss_name, beta, config, in
     artifacts += ["result.json", "history.csv"]
     status.update(status="complete", completed_at=time.time(), artifacts=complete_artifacts(path, artifacts))
     write_json(path/"status.json", status)
-    LOG.info("COMPLETE %s best_epoch=%d validation_%s=%.6f", path, best_epoch, primary, best)
+    LOG.info("COMPLETE %s epochs=%d best_epoch=%d validation_%s=%.6f seconds=%.3f",
+             path, len(history), best_epoch, primary, best, result["training_seconds"])
     return result

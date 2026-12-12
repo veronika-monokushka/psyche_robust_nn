@@ -1,0 +1,60 @@
+{
+  "tests": "18 passed in 156.27s",
+  "data_summary": {
+    "feature_counts": {
+      "phase_1": 35,
+      "phase_2": 23
+    },
+    "feature_selection_policy": "union of all five author seeds",
+    "mode": "full_data",
+    "monthly_rows": 29539,
+    "reference_rows": 10866,
+    "participants": 4036,
+    "splits": {
+      "train": {
+        "participants": 2589,
+        "reference_rows": 6988,
+        "phase1_class_counts": {
+          "0.0": 2633,
+          "1.0": 2101,
+          "2.0": 1253,
+          "3.0": 654,
+          "4.0": 347
+        },
+        "phase2_positive_count": 1497
+      },
+      "validation": {
+        "participants": 647,
+        "reference_rows": 1665,
+        "phase1_class_counts": {
+          "0.0": 663,
+          "1.0": 494,
+          "2.0": 320,
+          "3.0": 126,
+          "4.0": 62
+        },
+        "phase2_positive_count": 320
+      },
+      "test": {
+        "participants": 800,
+        "reference_rows": 2213,
+        "phase1_class_counts": {
+          "0.0": 906,
+          "1.0": 625,
+          "2.0": 368,
+          "3.0": 201,
+          "4.0": 113
+        },
+        "phase2_positive_count": 435
+      }
+    }
+  },
+  "models": 24,
+  "epochs_per_model": 2,
+  "all_artifact_hashes_verified": true,
+  "source_and_config_match_manifest": true,
+  "log_start_lines": 24,
+  "log_complete_lines": 24,
+  "log_epoch_lines": 0,
+  "fingerprint": "1d4f982026be3613baff94f9cd47866d0087792ffa40a693614edc025f5f7f5f"
+}

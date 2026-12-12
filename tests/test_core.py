@@ -18,12 +18,13 @@ def test_author_loss_forms_and_weighted_batch_reduction():
     y = torch.tensor([2, 0])
     weights = torch.tensor([2., 1., 4., 1., 1.], dtype=torch.double)
     r = logits.softmax(1)-F.one_hot(y, 5)
-    for name in ["charbonnier", "cauchy", "welsch", "log_cosh"]:
+    for name in ["charbonnier", "cauchy", "welsch", "andrews", "log_cosh"]:
         beta = None if name == "log_cosh" else 2.45
         v = r.detach().numpy()
         if name == "charbonnier": expected = np.sqrt(1+(v/beta)**2)
         elif name == "cauchy": expected = np.log1p(.5*(v/beta)**2)
         elif name == "welsch": expected = 1-np.exp(-.5*(v/beta)**2)
+        elif name == "andrews": expected = np.where(np.abs(v)<np.pi*beta, beta*(1-np.cos(v/beta)), 2*beta)
         else: expected = np.log(np.cosh(v))
         expected = (expected.sum(1)*np.array([4., 2.])).sum()/2
         actual = loss_value(logits, y, weights, 1, name, beta)
@@ -36,7 +37,7 @@ def test_author_loss_forms_and_weighted_batch_reduction():
     assert ce.item() != pytest.approx(F.cross_entropy(logits, y, weight=weights).item())
     binary = torch.tensor([[.2], [-.3]], dtype=torch.double, requires_grad=True)
     bw = torch.tensor([.6, 2.], dtype=torch.double)
-    for name in ["ce", "log_cosh", "charbonnier", "cauchy", "welsch"]:
+    for name in ["ce", "log_cosh", "charbonnier", "cauchy", "welsch", "andrews"]:
         beta = 1.3 if name not in {"ce", "log_cosh"} else None
         assert torch.autograd.gradcheck(lambda z: loss_value(z, torch.tensor([0, 1]), bw, 2, name, beta), (binary,))
 
@@ -81,18 +82,18 @@ def test_metrics_use_trapezoid_auprc_and_fixed_threshold():
 
 
 def test_config_has_exact_feature_modes_and_parameterless_losses(tmp_path):
-    for mode in [28, 80]:
+    for mode in [35, 80]:
         p = tmp_path/f"{mode}.json"
         p.write_text(json.dumps({"n_features": mode, "losses": {"ce": None}}))
         assert load_config(p)["n_features"] == mode
     p.write_text(json.dumps({"n_features": 13, "losses": {"ce": None}}))
     with pytest.raises(ValueError): load_config(p)
-    p.write_text(json.dumps({"n_features": 28, "layers": 1, "losses": {"ce": None}}))
+    p.write_text(json.dumps({"n_features": 35, "layers": 1, "losses": {"ce": None}}))
     with pytest.raises(ValueError): load_config(p)
     assert parameters("cauchy", {"min": 2.4, "max": 2.6, "step": .1}) == [2.4, 2.5, 2.6]
     with pytest.raises(ValueError): parameters("cauchy", {"min": .1, "max": .25, "step": .1})
     with pytest.raises(ValueError): parameters("ce", {"value": 1})
-    assert [len(feature_columns(m, p)) for m in [28, 80] for p in [1, 2]] == [28, 13, 80, 83]
+    assert [len(feature_columns(m, p)) for m in [35, 80] for p in [1, 2]] == [35, 23, 80, 83]
 
 
 def test_full_data_counts_and_author_test_participants(tmp_path):
@@ -195,3 +196,45 @@ def test_each_stage_uses_its_phase_optimizer_batches_epochs_and_threads(tmp_path
             assert batches[start:] == ([3, 3, 3, 1] if phase == 1 else [7, 3, 7, 3])
     finally:
         actual_threads(1)
+
+
+def test_union_of_author_five_seed_lists_and_all_configs():
+    import ast
+    from pathlib import Path
+    from psyche_nn.config import ROOT, LOSS_NAMES
+    tree = ast.parse((ROOT/"vendor/PSYCHE-D/combined_pipeline.py").read_text())
+    for phase in (1, 2):
+        name = f"SELECTED_COLS_{phase}"
+        node = next(n for n in tree.body if isinstance(n, ast.Assign)
+                    and isinstance(n.targets[0], ast.Name) and n.targets[0].id == name)
+        seeds = ast.literal_eval(node.value)
+        assert set(seeds) == {2732, 9845, 3264, 4859, 9225}
+        expected = list(dict.fromkeys(c for cols in seeds.values() for c in cols))
+        assert feature_columns(35, phase) == expected
+        assert len(expected) == (35 if phase == 1 else 23)
+    for path in (ROOT/"configs").glob("*.json"):
+        load_config(path)
+    for filename, mode in [("grid_28.json", 35), ("grid_80.json", 80)]:
+        cfg = load_config(ROOT/"configs"/filename)
+        assert cfg["n_features"] == mode
+        assert set(cfg["losses"]) == LOSS_NAMES
+        assert all(t["max_epochs"] == 500 for t in cfg["training"].values())
+        ranges = {"charbonnier": (1.8, 4.3, 26), "cauchy": (2.6, 6.2, 37),
+                  "welsch": (1.3, 4.2, 30), "andrews": (3.7, 6., 24)}
+        for loss, (low, high, n) in ranges.items():
+            assert (cfg["grid"][loss][0], cfg["grid"][loss][-1], len(cfg["grid"][loss])) == (low, high, n)
+
+
+def test_andrews_cutoff_values_and_gradients():
+    beta = .2
+    r = torch.tensor([-1., -math.pi*beta, -.1, 0., .1, math.pi*beta, 1.],
+                     dtype=torch.double, requires_grad=True)
+    value = residual_loss(r, "andrews", beta)
+    expected = np.where(np.abs(r.detach().numpy()) < math.pi*beta,
+                        beta*(1-np.cos(r.detach().numpy()/beta)), 2*beta)
+    np.testing.assert_allclose(value.detach().numpy(), expected, atol=1e-14)
+    grad, = torch.autograd.grad(value.sum(), r)
+    expected_grad = np.where(np.abs(r.detach().numpy()) < math.pi*beta,
+                             np.sin(r.detach().numpy()/beta), 0.)
+    np.testing.assert_allclose(grad.numpy(), expected_grad, atol=1e-14)
+    assert torch.autograd.gradcheck(lambda z: residual_loss(z, "andrews", beta), (r,))

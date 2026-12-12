@@ -5,13 +5,13 @@ import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-LOSS_NAMES = {"ce", "log_cosh", "charbonnier", "cauchy", "welsch"}
+LOSS_NAMES = {"ce", "log_cosh", "charbonnier", "cauchy", "welsch", "andrews"}
 DEFAULT_TRAINING = {
     "batch_size": 32, "max_epochs": 300, "patience": 20,
     "learning_rate": 0.001, "weight_decay": 0.0, "device": "cpu", "num_threads": 1,
 }
 HIDDEN = {
-    28: {1: {1: [16], 2: [8]}, 2: {1: [16, 8], 2: [8, 4]}},
+    35: {1: {1: [16], 2: [8]}, 2: {1: [16, 8], 2: [8, 4]}},
     80: {1: {1: [64], 2: [32]}, 2: {1: [64, 32], 2: [32, 16]}},
 }
 
@@ -56,9 +56,9 @@ def load_config(path):
     allowed = {"data_path", "output_dir", "n_features", "seed", "training", "losses", "smoke_test"}
     if not isinstance(raw, dict) or set(raw)-allowed:
         raise ValueError(f"Unknown configuration keys: {set(raw)-allowed}; both architectures always run")
-    mode = raw.get("n_features", 28)
-    if type(mode) is not int or mode not in {28, 80}:
-        raise ValueError("n_features must be exactly 28 or 80")
+    mode = raw.get("n_features", 35)
+    if type(mode) is not int or mode not in {35, 80}:
+        raise ValueError("n_features must be exactly 35 (union of five seeds) or 80")
     seed = raw.get("seed", 9845)
     if type(seed) is not int or not 0 <= seed < 2**32:
         raise ValueError("seed must be an integer in [0, 2**32)")

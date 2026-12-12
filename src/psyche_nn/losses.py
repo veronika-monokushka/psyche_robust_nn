@@ -24,6 +24,10 @@ def residual_loss(r, name, beta=None):
     if beta is None or beta <= 0:
         raise ValueError(f"Positive beta required for {name}")
     z = r/beta
+    if name == "andrews":
+        # Sivak Table 2.1: beta*(1-cos(r/beta)), capped at 2*beta.
+        clipped = z.clamp(-math.pi, math.pi)
+        return 2*beta*torch.sin(clipped/2).square()
     if name == "charbonnier":
         return torch.sqrt(1+z.square())
     if name == "cauchy":

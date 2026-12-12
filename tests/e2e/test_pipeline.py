@@ -94,7 +94,10 @@ def verify_output(root, mode, loss_count):
             saved = pd.concat([pd.read_parquet(stage/f"predictions_{name}.parquet") for name in split]).reindex(inputs.index)
             assert np.allclose(replay, saved.probability_1.to_numpy())
         assert (stage/"learning_curves.png").stat().st_size > 100
-    assert "EPOCH" in (root/"run.log").read_text()
+    log = (root/"run.log").read_text()
+    assert "INFO EPOCH " not in log and "EARLY STOP" not in log
+    assert log.count("INFO START ") == len(list(root.rglob("best.pt")))
+    assert log.count("INFO COMPLETE ") == len(list(root.rglob("best.pt")))
     assert (root/"metrics.csv").is_file()
     ranking = pd.read_csv(root/"best_models_test.csv")
     assert len(ranking) == 4*loss_count
@@ -105,16 +108,16 @@ def verify_output(root, mode, loss_count):
     return results
 
 
-def test_28_one_parameter_two_losses_and_completed_resume(tmp_path):
-    path, root = make_config(tmp_path, 28, {"cauchy": {"value": 2.85}, "welsch": {"value": 1.3}})
+def test_35_one_parameter_two_losses_and_completed_resume(tmp_path):
+    path, root = make_config(tmp_path, 35, {"cauchy": {"value": 2.85}, "welsch": {"value": 1.3}})
     execute(path)
-    verify_output(root, 28, 2)
+    verify_output(root, 35, 2)
     checkpoints = {str(p): (sha256(p), p.stat().st_mtime_ns) for p in root.rglob("best.pt")}
     assert len(checkpoints) == 8
     execute(path)
     assert checkpoints == {str(p): (sha256(p), p.stat().st_mtime_ns) for p in root.rglob("best.pt")}
     assert all(read_json(p)["attempt"] == 1 for p in root.rglob("status.json"))
-    assert "SKIP completed" in (root/"run.log").read_text()
+    assert "SKIP completed" not in (root/"run.log").read_text()
     # A config mismatch must not overwrite the valid completed run's status.
     previous_status = (root/"run_status.json").read_bytes()
     bad = json.loads(path.read_text())
@@ -126,26 +129,29 @@ def test_28_one_parameter_two_losses_and_completed_resume(tmp_path):
 
 
 def test_80_two_parameters_two_losses_transferred_without_search(tmp_path):
-    path, root = make_config(tmp_path, 80, {"charbonnier": {"min": .5, "max": .6, "step": .1}, "cauchy": {"min": .5, "max": .6, "step": .1}})
-    execute(path)
+    path, root = make_config(tmp_path, 80, {"charbonnier": {"min": .5, "max": .6, "step": .1}, "andrews": {"min": .5, "max": .6, "step": .1}})
+    process = execute(path)
+    assert "INFO EPOCH " not in process.stderr and "EARLY STOP" not in process.stderr
+    assert process.stderr.count("INFO START ") == 10
+    assert process.stderr.count("INFO COMPLETE ") == 10
     verify_output(root, 80, 2)
     # 4 one-layer P1 candidates + 2 one-layer P2 + 2 two-layer P1 + 2 two-layer P2.
     assert len(list(root.rglob("best.pt"))) == 10
-    for loss in ["charbonnier", "cauchy"]:
+    for loss in ["charbonnier", "andrews"]:
         assert len(list((root/"layers_2"/loss).glob("beta_*"))) == 1
         assert (root/f"{loss}_parameters.png").stat().st_size > 100
         assert len(pd.read_csv(root/f"{loss}_parameters.csv")) == 2
 
 
 def test_parameterless_loss_both_architectures_and_predict_cli(tmp_path):
-    path, root = make_config(tmp_path, 28, {"ce": None})
+    path, root = make_config(tmp_path, 35, {"ce": None})
     config = json.loads(path.read_text())
     config["training"]["phase_1"].update(max_epochs=1, batch_size=17, learning_rate=.002)
     config["training"]["phase_2"].update(max_epochs=3, patience=3, batch_size=43,
                                          learning_rate=.0005, weight_decay=.01, num_threads=2)
     path.write_text(json.dumps(config))
     execute(path)
-    results = verify_output(root, 28, 1)
+    results = verify_output(root, 35, 1)
     assert len(list(root.rglob("best.pt"))) == 4
     for result in results:
         settings = config["training"][f"phase_{result['phase']}"]
@@ -163,7 +169,7 @@ def test_parameterless_loss_both_architectures_and_predict_cli(tmp_path):
 
 
 def test_sigterm_keeps_completed_stages_and_restarts_partial_from_epoch_one(tmp_path):
-    path, root = make_config(tmp_path, 28, {"ce": None}, max_epochs=80, patience=80)
+    path, root = make_config(tmp_path, 35, {"ce": None}, max_epochs=80, patience=80)
     logpath = tmp_path/"process.log"
     interrupted = None
     with logpath.open("w") as log:
@@ -198,3 +204,19 @@ def test_sigterm_keeps_completed_stages_and_restarts_partial_from_epoch_one(tmp_
     assert history[0]["epoch"] == 1
     assert all(sha256(Path(p)) == checksum for p, checksum in preserved.items())
     assert read_json(root/"run_status.json")["status"] == "complete"
+
+
+def test_union_all_six_losses_produce_24_selected_models(tmp_path):
+    losses = {"ce": None, "log_cosh": None,
+              "charbonnier": {"value": 2.45}, "cauchy": {"value": 2.85},
+              "welsch": {"value": 1.3}, "andrews": {"value": 4.85}}
+    path, root = make_config(tmp_path, 35, losses, max_epochs=1, patience=1)
+    process = execute(path)
+    results = verify_output(root, 35, 6)
+    assert len(results) == 24
+    assert "INFO EPOCH " not in process.stderr
+    assert process.stderr.count("INFO START ") == 24
+    assert process.stderr.count("INFO COMPLETE ") == 24
+    assert read_json(root/"data_summary.json")["feature_counts"] == {"phase_1": 35, "phase_2": 23}
+    for result in results:
+        assert result["requested_input_dim"] == (35 if result["phase"] == 1 else 23)

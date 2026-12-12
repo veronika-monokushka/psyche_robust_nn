@@ -97,7 +97,10 @@ def _run(config, root, context):
     reference = data.loc[data.ref_label].copy()
     frames1 = split_frames(reference, splits)
     intermediate_rows = data.loc[~data.ref_label].copy()
-    summary = {"mode": signature["mode"], "monthly_rows": len(data), "reference_rows": len(reference),
+    summary = {"feature_counts": {"phase_1": len(feature_columns(config["n_features"], 1)),
+                                   "phase_2": len(feature_columns(config["n_features"], 2))},
+               "feature_selection_policy": "union of all five author seeds" if config["n_features"] == 35 else "all candidate columns",
+               "mode": signature["mode"], "monthly_rows": len(data), "reference_rows": len(reference),
                "participants": int(data.user_id.nunique()),
                "splits": {k: {"participants": len(splits[k]), "reference_rows": len(f),
                                "phase1_class_counts": f.phq9_cat_end.value_counts().sort_index().to_dict(),
