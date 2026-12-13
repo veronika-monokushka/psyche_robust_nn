@@ -15,9 +15,10 @@ import torch
 from .artifacts import completed, digest, read_json, sha256, write_frame, write_json
 from .config import HIDDEN
 from .data import feature_columns, get_splits, load_data, phase2_frame, split_frames
-from .plots import learning_curves, parameter_curves
+from .plots import parameter_curves
 from .training import fit_stage
 from .reporting import write_test_ranking, write_metrics
+from .retention import retain_phase1, retain_phase2_group, write_retention_summary
 
 LOG = logging.getLogger("psyche_nn")
 
@@ -116,6 +117,7 @@ def _run(config, root, context, phase):
         phase1 = _run_phase1(config, root, frames1, intermediate_rows, p1cols)
     else:
         phase1 = _collect_phase1(config, root)
+    retain_phase1(root, phase1, select_top_phase1(phase1), frames1, intermediate_rows)
     sources = _select_sources(root, phase1)
     existing_phase2 = read_json(root/"phase_2_results.json") if (root/"phase_2_results.json").exists() else []
     if phase in {"2", "all"}:
@@ -142,6 +144,7 @@ def _export(root, results):
     write_json(root/"results.json", results)
     write_metrics(root, results)
     write_test_ranking(root, results)
+    write_retention_summary(root, results)
 
 
 def _run_phase1(config, root, frames, intermediate, columns):
@@ -153,14 +156,12 @@ def _run_phase1(config, root, frames, intermediate, columns):
                 path = stage_path(root, layers, loss, beta, 1)
                 result = fit_stage(path, frames, columns, 1, HIDDEN[config["n_features"]][layers][1],
                                    loss, beta, config, intermediate)
-                learning_curves(path)
                 results.append(_record(root, path, layers, result))
                 candidates.append((beta, result))
                 write_json(root/"phase_1_results.json", results)
             parameter_curves(root/"phase_1_parameters"/f"layers_{layers}", loss, candidates, phase=1, layers=layers)
     # Phase 2 never starts before this full product is complete.
     write_json(root/"phase_1_status.json", {"status": "complete", "models": len(results)})
-    _export(root, results)
     return results
 
 
@@ -226,6 +227,7 @@ def _run_phase2(config, root, data, splits, columns, sources, phase1):
         for layers in (1, 2):
             for loss, betas in config["grid"].items():
                 candidates = []
+                group_results = []
                 for beta in betas:
                     path = stage_path(source_root, layers, loss, beta, 2)
                     metadata = path/"input_provenance.json"
@@ -236,7 +238,6 @@ def _run_phase2(config, root, data, splits, columns, sources, phase1):
                     state = read_json(path/"status.json")
                     state["artifacts"]["input_provenance.json"] = sha256(metadata)
                     write_json(path/"status.json", state)
-                    learning_curves(path)
                     results.append(_record(root, path, layers, result,
                                           source_id=source["source_id"], source_rank=source["source_rank"],
                                           source_phase1_stage=source["stage"],
@@ -244,8 +245,10 @@ def _run_phase2(config, root, data, splits, columns, sources, phase1):
                                           source_phase1_beta=source["beta"],
                                           source_phase1_test_kappa=source["metrics"]["test"]["kappa"],
                                           selection_uses_test=True))
+                    group_results.append(results[-1])
                     candidates.append((beta, result))
                     write_json(root/"phase_2_results.json", results)
                     write_json(root/"results.json", phase1+results)
+                retain_phase2_group(root, group_results, frames)
                 parameter_curves(source_root/"parameters"/f"layers_{layers}", loss, candidates, phase=2, layers=layers)
     return results

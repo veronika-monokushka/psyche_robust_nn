@@ -56,14 +56,29 @@ def verify_output(path, root, phase2=True):
     sources = read_json(root/"top3_phase1.json")
     assert [s["stage"] for s in sources] == [r["stage"] for r in sorted(first, key=lambda r: r["metrics"]["test"]["kappa"], reverse=True)[:3]]
     assert all(s["selected_by"] == "phase_1.test.kappa" and s["selection_uses_test"] for s in sources)
+    groups = {}
+    for r in results:
+        key = (r["phase"], r.get("source_id"), r["layers"], r["loss"])
+        metric = "kappa" if r["phase"] == 1 else "auprc"
+        if key not in groups or r["metrics"]["validation"][metric] > groups[key]["metrics"]["validation"][metric]:
+            groups[key] = r
+    keep = {r["stage"] for r in groups.values()} | {r["stage"] for r in sources}
     for r in results:
         stage = root/r["stage"]
         assert completed(stage)
         assert r["beta"] in cfg["grid"][r["loss"]]
         assert r["hidden"] == HIDDEN[cfg["n_features"]][r["layers"]][r["phase"]]
         assert r["requested_input_dim"] == len(feature_columns(cfg["n_features"], r["phase"]))
-        prep = read_json(stage/"preprocessor.json")
-        assert set(prep["fit_participant_ids"]) == a
+        state = read_json(stage/"status.json")
+        assert not (stage/"preprocessor.json").exists()
+        assert not (stage/"class_weights.json").exists()
+        assert not (stage/"history.csv").exists()
+        if r["stage"] not in keep:
+            assert state["retention"] == "summary_only"
+            assert set(p.name for p in stage.iterdir()) <= {"result.json", "status.json", "input_provenance.json"}
+            assert all(split in r["metrics"] for split in ("train", "validation", "test"))
+            continue
+        assert state["retention"] == "retained"
         history = read_json(stage/"history.json")
         primary = "kappa" if r["phase"] == 1 else "auprc"
         best = max(history, key=lambda x: x["validation"][primary])
@@ -71,6 +86,7 @@ def verify_output(path, root, phase2=True):
         assert r["best_validation_metric"] == best["validation"][primary]
         model, pp, checkpoint = load_predictor(stage/"best.pt")
         assert checkpoint["best_epoch"] == r["best_epoch"]
+        assert set(pp.state["fit_participant_ids"]) == a
         for name, ids in split.items():
             pred = pd.read_parquet(stage/f"predictions_{name}.parquet")
             assert set(pred.user_id) <= set(ids)
@@ -121,6 +137,16 @@ def verify_output(path, root, phase2=True):
         group = ranking.loc[ranking.phase == phase]
         assert group.test_score.is_monotonic_decreasing
         assert group.rank_in_phase.tolist() == list(range(1, len(group)+1))
+    assert len(list(root.rglob("best.pt"))) == len(keep)
+    assert len(list(root.rglob("history.json"))) == len(keep)
+    assert len(list(root.rglob("learning_curves.png"))) == len(keep)
+    assert len(list(root.rglob("intermediate_predictions.parquet"))) == len(sources)
+    assert sum(ranking.details_retained) == len(keep)
+    assert ranking.loc[~ranking.details_retained, "model_path"].isna().all()
+    summary = read_json(root/"retention_summary.json")
+    assert summary["retained_models"] == len(keep)
+    assert summary["summary_only_models"] == count1+count2-len(keep)
+    assert summary["pending_models"] == 0
     return results
 
 
@@ -163,6 +189,17 @@ def test_80_phase1_only_then_phase2_every_parameter_for_both_architectures(tmp_p
         for layers in (1, 2):
             for loss in ("charbonnier", "andrews"):
                 assert (root/"phase_2"/source["source_id"]/"parameters"/f"layers_{layers}"/f"{loss}_parameters.png").is_file()
+
+
+    # Compact summaries must remain completed when the entire phase is repeated.
+    fingerprints = {str(p): (sha256(p), p.stat().st_mtime_ns) for p in root.rglob("best.pt")}
+    result_bytes = {str(root/r["stage"]/"result.json"): (root/r["stage"]/"result.json").read_bytes()
+                    for r in read_json(root/"results.json")}
+    proc = execute(path, phase="2")
+    assert "INFO START " not in proc.stderr and "INFO COMPLETE " not in proc.stderr
+    assert all((sha256(Path(p)), Path(p).stat().st_mtime_ns) == state for p, state in fingerprints.items())
+    assert all(Path(p).read_bytes() == value for p, value in result_bytes.items())
+    assert all(read_json(p)["attempt"] == 1 for p in root.rglob("status.json"))
 
 
 def test_phase2_requires_completed_phase1_without_training(tmp_path):
@@ -235,11 +272,12 @@ def test_sigterm_keeps_completed_stages_and_restarts_partial_from_epoch_one(tmp_
 
 def test_union_all_six_losses_full_products_and_quiet_logs(tmp_path):
     losses = {"ce": None, "log_cosh": None, "charbonnier": {"value": 2.45},
-              "cauchy": {"value": 2.85}, "welsch": {"value": 1.3}, "andrews": {"value": 4.85}}
+              "cauchy": {"value": 2.85}, "welsch": {"value": 1.3}, "andrews": {"min": 4.8, "max": 5.0, "step": .1}}
     path, root = make_config(tmp_path, 35, losses, max_epochs=1, patience=1)
     proc = execute(path)
     results = verify_output(path, root)
-    assert len(results) == 48
-    assert proc.stderr.count("INFO START ") == 48 and proc.stderr.count("INFO COMPLETE ") == 48
+    assert len(results) == 64
+    assert proc.stderr.count("INFO START ") == 64 and proc.stderr.count("INFO COMPLETE ") == 64
+    assert 48 <= len(list(root.rglob("best.pt"))) <= 51
     assert "INFO EPOCH " not in proc.stderr
     assert read_json(root/"data_summary.json")["feature_counts"] == {"phase_1": 35, "phase_2": 23}

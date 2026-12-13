@@ -1,5 +1,4 @@
 """Training, best-epoch checkpoints, prediction cache, and stage-level restart."""
-import json
 import logging
 from pathlib import Path
 import shutil
@@ -109,12 +108,10 @@ def _fit_stage(path, frames, columns, phase, hidden, loss_name, beta, config, in
     if phase == 2 and any(f[target].nunique() != 2 for f in frames.values()):
         raise ValueError("Each phase-2 split must have both labels; enlarge smoke_test if necessary")
     prep = Preprocessor.fit(train, columns)
-    write_json(path/"preprocessor.json", prep.state)
     xtrain, xval = prep.transform(train), prep.transform(val)
     ytrain = train[target].to_numpy(dtype=np.int64, copy=True)
     yval = val[target].to_numpy(dtype=np.int64, copy=True)
     cw = class_weights(ytrain, phase)
-    write_json(path/"class_weights.json", {"counts": np.bincount(ytrain, minlength=len(cw)).tolist(), "weights": cw.tolist(), "fit_split": "train"})
     weights = torch.tensor(cw, device=device)
     model = MLP(xtrain.shape[1], hidden, phase).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=settings["learning_rate"], weight_decay=settings["weight_decay"])
@@ -170,20 +167,10 @@ def _fit_stage(path, frames, columns, phase, hidden, loss_name, beta, config, in
     # No final-epoch refit: load the actual validation-best weights from disk.
     model, prep, checkpoint = load_predictor(path/"best.pt", device)
     metrics_by_split = {}
-    artifacts = ["best.pt", "history.json", "preprocessor.json", "class_weights.json"]
+    artifacts = ["best.pt", "history.json"]
     for name, frame in frames.items():
         p = predict_tensor(model, prep.transform(frame), batch_size, device)
         metrics_by_split[name] = calculate(frame[target].to_numpy(), p, phase)
-        filename = f"predictions_{name}.parquet"
-        write_frame(path/filename, prediction_frame(frame, p, phase, target))
-        artifacts.append(filename)
-    if phase == 1 and intermediate_frame is not None:
-        p = predict_tensor(model, prep.transform(intermediate_frame), batch_size, device)
-        write_frame(path/"intermediate_predictions.parquet", prediction_frame(intermediate_frame, p, 1))
-        artifacts.append("intermediate_predictions.parquet")
-    flat = [{"epoch": r["epoch"], "train_loss": r["train_loss"], "validation_loss": r["validation_loss"],
-             **{k: v for k, v in r["validation"].items() if not isinstance(v, list)}} for r in history]
-    atomic_write(path/"history.csv", lambda p: pd.DataFrame(flat).to_csv(p, index=False))
     result = {"phase": phase, "loss": loss_name, "beta": beta, "hidden": hidden, "seed": seed,
               "requested_input_dim": len(columns), "input_dim": len(prep.state["columns"]),
               "dropped_columns": prep.state["dropped_columns"], "best_epoch": checkpoint["best_epoch"],
@@ -191,8 +178,8 @@ def _fit_stage(path, frames, columns, phase, hidden, loss_name, beta, config, in
               "epochs_completed": len(history), "attempt": status["attempt"],
               "metrics": metrics_by_split, "training": dict(settings), "training_seconds": time.monotonic()-started}
     write_json(path/"result.json", result)
-    artifacts += ["result.json", "history.csv"]
-    status.update(status="complete", completed_at=time.time(), artifacts=complete_artifacts(path, artifacts))
+    artifacts += ["result.json"]
+    status.update(status="complete", retention="pending", completed_at=time.time(), artifacts=complete_artifacts(path, artifacts))
     write_json(path/"status.json", status)
     LOG.info("COMPLETE %s epochs=%d best_epoch=%d validation_%s=%.6f seconds=%.3f",
              path, len(history), best_epoch, primary, best, result["training_seconds"])
