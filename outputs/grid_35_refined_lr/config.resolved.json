@@ -1,0 +1,168 @@
+{
+  "data_path": "/home/monokushkye/psyche_robust_nn/data/anon_processed_df_parquet",
+  "output_dir": "/home/monokushkye/psyche_robust_nn/outputs/grid_35_refined_lr",
+  "n_features": 35,
+  "architectures": {
+    "phase_1": [
+      1
+    ],
+    "phase_2": [
+      1,
+      2
+    ]
+  },
+  "seed": 9845,
+  "top_k": 3,
+  "training": {
+    "phase_1": {
+      "batch_size": 32,
+      "max_epochs": 300,
+      "patience": 40,
+      "learning_rate": 0.0001,
+      "weight_decay": 0.0,
+      "device": "cpu",
+      "num_threads": 1
+    },
+    "phase_2": {
+      "batch_size": 32,
+      "max_epochs": 300,
+      "patience": 40,
+      "learning_rate": 0.0001,
+      "weight_decay": 0.0001,
+      "device": "cpu",
+      "num_threads": 1
+    }
+  },
+  "loss_names": [
+    "ce",
+    "log_cosh",
+    "charbonnier",
+    "cauchy",
+    "welsch",
+    "andrews"
+  ],
+  "losses": {
+    "ce": null,
+    "log_cosh": null,
+    "charbonnier": {
+      "min": 15.1,
+      "max": 17.1,
+      "step": 0.1
+    },
+    "cauchy": {
+      "min": 15.1,
+      "max": 17.1,
+      "step": 0.1
+    },
+    "welsch": {
+      "min": 1.1,
+      "max": 3.1,
+      "step": 0.1
+    },
+    "andrews": {
+      "min": 5.1,
+      "max": 7.1,
+      "step": 0.1
+    }
+  },
+  "grid": {
+    "ce": [
+      null
+    ],
+    "log_cosh": [
+      null
+    ],
+    "charbonnier": [
+      15.1,
+      15.2,
+      15.3,
+      15.4,
+      15.5,
+      15.6,
+      15.7,
+      15.8,
+      15.9,
+      16.0,
+      16.1,
+      16.2,
+      16.3,
+      16.4,
+      16.5,
+      16.6,
+      16.7,
+      16.8,
+      16.9,
+      17.0,
+      17.1
+    ],
+    "cauchy": [
+      15.1,
+      15.2,
+      15.3,
+      15.4,
+      15.5,
+      15.6,
+      15.7,
+      15.8,
+      15.9,
+      16.0,
+      16.1,
+      16.2,
+      16.3,
+      16.4,
+      16.5,
+      16.6,
+      16.7,
+      16.8,
+      16.9,
+      17.0,
+      17.1
+    ],
+    "welsch": [
+      1.1,
+      1.2,
+      1.3,
+      1.4,
+      1.5,
+      1.6,
+      1.7,
+      1.8,
+      1.9,
+      2.0,
+      2.1,
+      2.2,
+      2.3,
+      2.4,
+      2.5,
+      2.6,
+      2.7,
+      2.8,
+      2.9,
+      3.0,
+      3.1
+    ],
+    "andrews": [
+      5.1,
+      5.2,
+      5.3,
+      5.4,
+      5.5,
+      5.6,
+      5.7,
+      5.8,
+      5.9,
+      6.0,
+      6.1,
+      6.2,
+      6.3,
+      6.4,
+      6.5,
+      6.6,
+      6.7,
+      6.8,
+      6.9,
+      7.0,
+      7.1
+    ]
+  }
+}

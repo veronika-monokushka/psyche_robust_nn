@@ -1,0 +1,105 @@
+{
+  "phase": 2,
+  "loss": "welsch",
+  "beta": 2.1,
+  "hidden": [
+    8,
+    4
+  ],
+  "seed": 9845,
+  "requested_input_dim": 23,
+  "input_dim": 23,
+  "dropped_columns": [],
+  "best_epoch": 16,
+  "primary_metric": "auprc",
+  "best_validation_metric": 0.3112522304599844,
+  "epochs_completed": 56,
+  "attempt": 1,
+  "metrics": {
+    "train": {
+      "accuracy": 0.6270749856897538,
+      "balanced_accuracy": 0.6021171219997209,
+      "confusion_matrix": [
+        [
+          3546,
+          1945
+        ],
+        [
+          661,
+          836
+        ]
+      ],
+      "support_per_class": [
+        5491,
+        1497
+      ],
+      "auprc": 0.3248100076107967,
+      "roc_auc": 0.6521794879749179,
+      "precision": 0.30061129090255306,
+      "sensitivity": 0.5584502338009352,
+      "specificity": 0.6457840101985066,
+      "binary_f1": 0.3908368396446938,
+      "threshold": 0.5
+    },
+    "validation": {
+      "accuracy": 0.6378378378378379,
+      "balanced_accuracy": 0.6103217936802974,
+      "confusion_matrix": [
+        [
+          881,
+          464
+        ],
+        [
+          139,
+          181
+        ]
+      ],
+      "support_per_class": [
+        1345,
+        320
+      ],
+      "auprc": 0.3112522304599844,
+      "roc_auc": 0.6483073884758364,
+      "precision": 0.2806201550387597,
+      "sensitivity": 0.565625,
+      "specificity": 0.6550185873605948,
+      "binary_f1": 0.37512953367875645,
+      "threshold": 0.5
+    },
+    "test": {
+      "accuracy": 0.6312697695436059,
+      "balanced_accuracy": 0.5864680708014947,
+      "confusion_matrix": [
+        [
+          1174,
+          604
+        ],
+        [
+          212,
+          223
+        ]
+      ],
+      "support_per_class": [
+        1778,
+        435
+      ],
+      "auprc": 0.273493092001437,
+      "roc_auc": 0.6310499980605873,
+      "precision": 0.26964933494558646,
+      "sensitivity": 0.5126436781609195,
+      "specificity": 0.6602924634420697,
+      "binary_f1": 0.35340729001584786,
+      "threshold": 0.5
+    }
+  },
+  "training": {
+    "batch_size": 32,
+    "max_epochs": 300,
+    "patience": 40,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "device": "cpu",
+    "num_threads": 1
+  },
+  "training_seconds": 5.560022905934602
+}

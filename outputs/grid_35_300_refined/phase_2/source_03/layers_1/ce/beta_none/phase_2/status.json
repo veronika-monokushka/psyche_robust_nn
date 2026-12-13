@@ -1,0 +1,29 @@
+{
+  "status": "complete",
+  "attempt": 1,
+  "phase": 2,
+  "loss": "ce",
+  "beta": null,
+  "hidden": [
+    8
+  ],
+  "epoch": 300,
+  "started_at": 1797162943.8546786,
+  "best_epoch": 296,
+  "best_validation_metric": 0.3060131172206333,
+  "retention": "retained",
+  "completed_at": 1797162968.124605,
+  "artifacts": {
+    "result.json": "15fe2b7ee88f81a49ff0fdf4db52249c51a61f014ebd42b021cc49f02f9eb7fd",
+    "best.pt": "05147fa620a67a0f2ffbe1ca9c64c19a40cd8016193614ff0458057409cac7d8",
+    "history.json": "808750b96aa20077d004d1d1f475b75b49f150eb1fd05083deced150a67c5852",
+    "learning_curves.png": "18a3a03213d2b1c83a1a4e8ec56c2c07f54fced65f62d2d0609a25573ef75098",
+    "predictions_train.parquet": "94e5d02dfdd43a7f85df1f00a2e4030a47201aa1d8268640ef313e67a93be3eb",
+    "predictions_validation.parquet": "fc22b8ff5ead1ade07cd3b33c6e360feee15ce0a3155bd822b2ab4b0c412c8b3",
+    "predictions_test.parquet": "e1fdf0262a0629908055749fcfe75713fbfcab7ea8e0158ba700d87db66a1d2f",
+    "input_provenance.json": "cfd229a2d1122adacb0b0f8ee1336762cc2dcc6de82a46e50788de4ec09e9e2c"
+  },
+  "retention_reasons": [
+    "validation_winner"
+  ]
+}

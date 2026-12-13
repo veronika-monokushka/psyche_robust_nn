@@ -1,0 +1,542 @@
+[
+  {
+    "stage": "layers_1/ce/beta_none/phase_1",
+    "phase": 1,
+    "layers": 1,
+    "loss": "ce",
+    "beta": null,
+    "source_id": null,
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "layers_1/log_cosh/beta_none/phase_1",
+    "phase": 1,
+    "layers": 1,
+    "loss": "log_cosh",
+    "beta": null,
+    "source_id": null,
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "layers_1/charbonnier/beta_15p2/phase_1",
+    "phase": 1,
+    "layers": 1,
+    "loss": "charbonnier",
+    "beta": 15.2,
+    "source_id": null,
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "layers_1/cauchy/beta_15p2/phase_1",
+    "phase": 1,
+    "layers": 1,
+    "loss": "cauchy",
+    "beta": 15.2,
+    "source_id": null,
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "layers_1/welsch/beta_1p6/phase_1",
+    "phase": 1,
+    "layers": 1,
+    "loss": "welsch",
+    "beta": 1.6,
+    "source_id": null,
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "layers_1/welsch/beta_1p9/phase_1",
+    "phase": 1,
+    "layers": 1,
+    "loss": "welsch",
+    "beta": 1.9,
+    "source_id": null,
+    "retention": "retained",
+    "reasons": [
+      "phase_1_source"
+    ]
+  },
+  {
+    "stage": "layers_1/andrews/beta_5p6/phase_1",
+    "phase": 1,
+    "layers": 1,
+    "loss": "andrews",
+    "beta": 5.6,
+    "source_id": null,
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "layers_1/andrews/beta_5p7/phase_1",
+    "phase": 1,
+    "layers": 1,
+    "loss": "andrews",
+    "beta": 5.7,
+    "source_id": null,
+    "retention": "retained",
+    "reasons": [
+      "phase_1_source"
+    ]
+  },
+  {
+    "stage": "layers_1/andrews/beta_5p8/phase_1",
+    "phase": 1,
+    "layers": 1,
+    "loss": "andrews",
+    "beta": 5.8,
+    "source_id": null,
+    "retention": "retained",
+    "reasons": [
+      "phase_1_source"
+    ]
+  },
+  {
+    "stage": "phase_2/source_01/layers_1/ce/beta_none/phase_2",
+    "phase": 2,
+    "layers": 1,
+    "loss": "ce",
+    "beta": null,
+    "source_id": "source_01",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_01/layers_1/log_cosh/beta_none/phase_2",
+    "phase": 2,
+    "layers": 1,
+    "loss": "log_cosh",
+    "beta": null,
+    "source_id": "source_01",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_01/layers_1/charbonnier/beta_16p2/phase_2",
+    "phase": 2,
+    "layers": 1,
+    "loss": "charbonnier",
+    "beta": 16.2,
+    "source_id": "source_01",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_01/layers_1/cauchy/beta_16p2/phase_2",
+    "phase": 2,
+    "layers": 1,
+    "loss": "cauchy",
+    "beta": 16.2,
+    "source_id": "source_01",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_01/layers_1/welsch/beta_2p3/phase_2",
+    "phase": 2,
+    "layers": 1,
+    "loss": "welsch",
+    "beta": 2.3,
+    "source_id": "source_01",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_01/layers_1/andrews/beta_5p3/phase_2",
+    "phase": 2,
+    "layers": 1,
+    "loss": "andrews",
+    "beta": 5.3,
+    "source_id": "source_01",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_01/layers_2/ce/beta_none/phase_2",
+    "phase": 2,
+    "layers": 2,
+    "loss": "ce",
+    "beta": null,
+    "source_id": "source_01",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_01/layers_2/log_cosh/beta_none/phase_2",
+    "phase": 2,
+    "layers": 2,
+    "loss": "log_cosh",
+    "beta": null,
+    "source_id": "source_01",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_01/layers_2/charbonnier/beta_15p3/phase_2",
+    "phase": 2,
+    "layers": 2,
+    "loss": "charbonnier",
+    "beta": 15.3,
+    "source_id": "source_01",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_01/layers_2/cauchy/beta_15p7/phase_2",
+    "phase": 2,
+    "layers": 2,
+    "loss": "cauchy",
+    "beta": 15.7,
+    "source_id": "source_01",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_01/layers_2/welsch/beta_2p9/phase_2",
+    "phase": 2,
+    "layers": 2,
+    "loss": "welsch",
+    "beta": 2.9,
+    "source_id": "source_01",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_01/layers_2/andrews/beta_6p8/phase_2",
+    "phase": 2,
+    "layers": 2,
+    "loss": "andrews",
+    "beta": 6.8,
+    "source_id": "source_01",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_02/layers_1/ce/beta_none/phase_2",
+    "phase": 2,
+    "layers": 1,
+    "loss": "ce",
+    "beta": null,
+    "source_id": "source_02",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_02/layers_1/log_cosh/beta_none/phase_2",
+    "phase": 2,
+    "layers": 1,
+    "loss": "log_cosh",
+    "beta": null,
+    "source_id": "source_02",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_02/layers_1/charbonnier/beta_16p6/phase_2",
+    "phase": 2,
+    "layers": 1,
+    "loss": "charbonnier",
+    "beta": 16.6,
+    "source_id": "source_02",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_02/layers_1/cauchy/beta_16/phase_2",
+    "phase": 2,
+    "layers": 1,
+    "loss": "cauchy",
+    "beta": 16.0,
+    "source_id": "source_02",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_02/layers_1/welsch/beta_1p9/phase_2",
+    "phase": 2,
+    "layers": 1,
+    "loss": "welsch",
+    "beta": 1.9,
+    "source_id": "source_02",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_02/layers_1/andrews/beta_5p7/phase_2",
+    "phase": 2,
+    "layers": 1,
+    "loss": "andrews",
+    "beta": 5.7,
+    "source_id": "source_02",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_02/layers_2/ce/beta_none/phase_2",
+    "phase": 2,
+    "layers": 2,
+    "loss": "ce",
+    "beta": null,
+    "source_id": "source_02",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_02/layers_2/log_cosh/beta_none/phase_2",
+    "phase": 2,
+    "layers": 2,
+    "loss": "log_cosh",
+    "beta": null,
+    "source_id": "source_02",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_02/layers_2/charbonnier/beta_15p1/phase_2",
+    "phase": 2,
+    "layers": 2,
+    "loss": "charbonnier",
+    "beta": 15.1,
+    "source_id": "source_02",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_02/layers_2/cauchy/beta_16/phase_2",
+    "phase": 2,
+    "layers": 2,
+    "loss": "cauchy",
+    "beta": 16.0,
+    "source_id": "source_02",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_02/layers_2/welsch/beta_2p9/phase_2",
+    "phase": 2,
+    "layers": 2,
+    "loss": "welsch",
+    "beta": 2.9,
+    "source_id": "source_02",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_02/layers_2/andrews/beta_5p5/phase_2",
+    "phase": 2,
+    "layers": 2,
+    "loss": "andrews",
+    "beta": 5.5,
+    "source_id": "source_02",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_03/layers_1/ce/beta_none/phase_2",
+    "phase": 2,
+    "layers": 1,
+    "loss": "ce",
+    "beta": null,
+    "source_id": "source_03",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_03/layers_1/log_cosh/beta_none/phase_2",
+    "phase": 2,
+    "layers": 1,
+    "loss": "log_cosh",
+    "beta": null,
+    "source_id": "source_03",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_03/layers_1/charbonnier/beta_15p4/phase_2",
+    "phase": 2,
+    "layers": 1,
+    "loss": "charbonnier",
+    "beta": 15.4,
+    "source_id": "source_03",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_03/layers_1/cauchy/beta_16/phase_2",
+    "phase": 2,
+    "layers": 1,
+    "loss": "cauchy",
+    "beta": 16.0,
+    "source_id": "source_03",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_03/layers_1/welsch/beta_1p4/phase_2",
+    "phase": 2,
+    "layers": 1,
+    "loss": "welsch",
+    "beta": 1.4,
+    "source_id": "source_03",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_03/layers_1/andrews/beta_6p9/phase_2",
+    "phase": 2,
+    "layers": 1,
+    "loss": "andrews",
+    "beta": 6.9,
+    "source_id": "source_03",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_03/layers_2/ce/beta_none/phase_2",
+    "phase": 2,
+    "layers": 2,
+    "loss": "ce",
+    "beta": null,
+    "source_id": "source_03",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_03/layers_2/log_cosh/beta_none/phase_2",
+    "phase": 2,
+    "layers": 2,
+    "loss": "log_cosh",
+    "beta": null,
+    "source_id": "source_03",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_03/layers_2/charbonnier/beta_15p9/phase_2",
+    "phase": 2,
+    "layers": 2,
+    "loss": "charbonnier",
+    "beta": 15.9,
+    "source_id": "source_03",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_03/layers_2/cauchy/beta_15p9/phase_2",
+    "phase": 2,
+    "layers": 2,
+    "loss": "cauchy",
+    "beta": 15.9,
+    "source_id": "source_03",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_03/layers_2/welsch/beta_3/phase_2",
+    "phase": 2,
+    "layers": 2,
+    "loss": "welsch",
+    "beta": 3.0,
+    "source_id": "source_03",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  },
+  {
+    "stage": "phase_2/source_03/layers_2/andrews/beta_6/phase_2",
+    "phase": 2,
+    "layers": 2,
+    "loss": "andrews",
+    "beta": 6.0,
+    "source_id": "source_03",
+    "retention": "retained",
+    "reasons": [
+      "validation_winner"
+    ]
+  }
+]

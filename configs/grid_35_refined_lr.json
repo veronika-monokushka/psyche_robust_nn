@@ -1,0 +1,68 @@
+{
+  "n_features": 35,
+  "output_dir": "outputs/grid_35_refined_lr",
+  "top_k": 3,
+  "loss_names": [
+    "ce",
+    "log_cosh",
+    "charbonnier",
+    "cauchy",
+    "welsch",
+    "andrews"
+  ],
+  "architectures": {
+    "phase_1": [
+      1
+    ],
+    "phase_2": [
+      1,
+      2
+    ]
+  },
+  "training": {
+    "phase_1": {
+      "batch_size": 32,
+      "max_epochs": 300,
+      "patience": 40,
+      "learning_rate": 0.0001,
+      "weight_decay": 0.0,
+      "device": "cpu",
+      "num_threads": 1
+    },
+    "phase_2": {
+      "batch_size": 32,
+      "max_epochs": 300,
+      "patience": 40,
+      "learning_rate": 0.0001,
+      "weight_decay": 0.0,
+      "device": "cpu",
+      "num_threads": 1
+    }
+  },
+  "losses": {
+    "ce": null,
+    "log_cosh": null,
+    "charbonnier": {
+      "min": 15.1,
+      "max": 17.1,
+      "step": 0.1
+    },
+    "cauchy": {
+      "min": 15.1,
+      "max": 17.1,
+      "step": 0.1
+    },
+    "welsch": {
+      "min": 1.1,
+      "max": 3.1,
+      "step": 0.1
+    },
+    "andrews": {
+      "min": 5.1,
+      "max": 7.1,
+      "step": 0.1
+    }
+  },
+  "seed": 9845,
+  "data_path": "data/anon_processed_df_parquet"
+}

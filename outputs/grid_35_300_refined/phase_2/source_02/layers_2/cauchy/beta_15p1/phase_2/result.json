@@ -1,0 +1,105 @@
+{
+  "phase": 2,
+  "loss": "cauchy",
+  "beta": 15.1,
+  "hidden": [
+    8,
+    4
+  ],
+  "seed": 9845,
+  "requested_input_dim": 23,
+  "input_dim": 23,
+  "dropped_columns": [],
+  "best_epoch": 27,
+  "primary_metric": "auprc",
+  "best_validation_metric": 0.596211664378643,
+  "epochs_completed": 67,
+  "attempt": 1,
+  "metrics": {
+    "train": {
+      "accuracy": 0.21422438465941615,
+      "balanced_accuracy": 0.5,
+      "confusion_matrix": [
+        [
+          0,
+          5491
+        ],
+        [
+          0,
+          1497
+        ]
+      ],
+      "support_per_class": [
+        5491,
+        1497
+      ],
+      "auprc": 0.6072042360901833,
+      "roc_auc": 0.5005463485703879,
+      "precision": 0.21422438465941615,
+      "sensitivity": 1.0,
+      "specificity": 0.0,
+      "binary_f1": 0.352857984678845,
+      "threshold": 0.5
+    },
+    "validation": {
+      "accuracy": 0.1921921921921922,
+      "balanced_accuracy": 0.5,
+      "confusion_matrix": [
+        [
+          0,
+          1345
+        ],
+        [
+          0,
+          320
+        ]
+      ],
+      "support_per_class": [
+        1345,
+        320
+      ],
+      "auprc": 0.596211664378643,
+      "roc_auc": 0.5007434944237918,
+      "precision": 0.1921921921921922,
+      "sensitivity": 1.0,
+      "specificity": 0.0,
+      "binary_f1": 0.3224181360201511,
+      "threshold": 0.5
+    },
+    "test": {
+      "accuracy": 0.1965657478535924,
+      "balanced_accuracy": 0.5,
+      "confusion_matrix": [
+        [
+          0,
+          1778
+        ],
+        [
+          0,
+          435
+        ]
+      ],
+      "support_per_class": [
+        1778,
+        435
+      ],
+      "auprc": 0.5983717739582062,
+      "roc_auc": 0.500562429696288,
+      "precision": 0.1965657478535924,
+      "sensitivity": 1.0,
+      "specificity": 0.0,
+      "binary_f1": 0.3285498489425982,
+      "threshold": 0.5
+    }
+  },
+  "training": {
+    "batch_size": 32,
+    "max_epochs": 300,
+    "patience": 40,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "device": "cpu",
+    "num_threads": 1
+  },
+  "training_seconds": 6.5985165380407125
+}
