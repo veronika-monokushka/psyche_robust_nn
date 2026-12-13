@@ -1,0 +1,655 @@
+2026-12-13 11:02:21,960 INFO RUN mode=full_data n_features=35 seed=9845
+2026-12-13 11:02:22,144 INFO DATA {'feature_counts': {'phase_1': 35, 'phase_2': 23}, 'feature_selection_policy': 'union of all five author seeds', 'mode': 'full_data', 'monthly_rows': 29539, 'reference_rows': 10866, 'participants': 4036, 'splits': {'train': {'participants': 2589, 'reference_rows': 6988, 'phase1_class_counts': {0.0: 2633, 1.0: 2101, 2.0: 1253, 3.0: 654, 4.0: 347}, 'phase2_positive_count': 1497}, 'validation': {'participants': 647, 'reference_rows': 1665, 'phase1_class_counts': {0.0: 663, 1.0: 494, 2.0: 320, 3.0: 126, 4.0: 62}, 'phase2_positive_count': 320}, 'test': {'participants': 800, 'reference_rows': 2213, 'phase1_class_counts': {0.0: 906, 1.0: 625, 2.0: 368, 3.0: 201, 4.0: 113}, 'phase2_positive_count': 435}}}
+2026-12-13 11:02:22,144 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/ce/beta_none/phase_1 phase=1 loss=ce beta=None features=35 hidden=[16] attempt=1
+2026-12-13 11:02:24,771 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/ce/beta_none/phase_1 epochs=25 best_epoch=5 validation_kappa=0.459293 seconds=1.841
+2026-12-13 11:02:24,773 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/log_cosh/beta_none/phase_1 phase=1 loss=log_cosh beta=None features=35 hidden=[16] attempt=1
+2026-12-13 11:02:27,557 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/log_cosh/beta_none/phase_1 epochs=33 best_epoch=13 validation_kappa=0.459111 seconds=2.764
+2026-12-13 11:02:27,559 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_0p1/phase_1 phase=1 loss=charbonnier beta=0.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:02:30,498 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_0p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.433777 seconds=2.920
+2026-12-13 11:02:30,500 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_0p6/phase_1 phase=1 loss=charbonnier beta=0.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:02:33,305 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_0p6/phase_1 epochs=33 best_epoch=13 validation_kappa=0.450526 seconds=2.785
+2026-12-13 11:02:33,306 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_1p1/phase_1 phase=1 loss=charbonnier beta=1.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:02:36,209 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_1p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.457972 seconds=2.885
+2026-12-13 11:02:36,211 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_1p6/phase_1 phase=1 loss=charbonnier beta=1.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:02:39,099 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_1p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.456432 seconds=2.870
+2026-12-13 11:02:39,100 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_2p1/phase_1 phase=1 loss=charbonnier beta=2.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:02:41,939 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_2p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.454298 seconds=2.821
+2026-12-13 11:02:41,940 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_2p6/phase_1 phase=1 loss=charbonnier beta=2.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:02:44,987 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_2p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.456648 seconds=3.027
+2026-12-13 11:02:44,988 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_3p1/phase_1 phase=1 loss=charbonnier beta=3.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:02:47,778 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_3p1/phase_1 epochs=33 best_epoch=13 validation_kappa=0.457508 seconds=2.771
+2026-12-13 11:02:47,780 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_3p6/phase_1 phase=1 loss=charbonnier beta=3.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:02:50,670 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_3p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.462421 seconds=2.869
+2026-12-13 11:02:50,671 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_4p1/phase_1 phase=1 loss=charbonnier beta=4.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:02:53,689 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_4p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.459851 seconds=2.999
+2026-12-13 11:02:53,690 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_4p6/phase_1 phase=1 loss=charbonnier beta=4.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:02:56,527 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_4p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.461111 seconds=2.819
+2026-12-13 11:02:56,529 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_5p1/phase_1 phase=1 loss=charbonnier beta=5.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:02:59,482 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_5p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.460196 seconds=2.934
+2026-12-13 11:02:59,484 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_5p6/phase_1 phase=1 loss=charbonnier beta=5.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:03:02,289 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_5p6/phase_1 epochs=33 best_epoch=13 validation_kappa=0.461635 seconds=2.784
+2026-12-13 11:03:02,291 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_6p1/phase_1 phase=1 loss=charbonnier beta=6.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:03:05,452 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_6p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.459426 seconds=3.142
+2026-12-13 11:03:05,454 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_6p6/phase_1 phase=1 loss=charbonnier beta=6.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:03:08,367 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_6p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.459936 seconds=2.892
+2026-12-13 11:03:08,370 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_7p1/phase_1 phase=1 loss=charbonnier beta=7.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:03:11,301 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_7p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.459749 seconds=2.908
+2026-12-13 11:03:11,304 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_7p6/phase_1 phase=1 loss=charbonnier beta=7.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:03:14,172 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_7p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.458005 seconds=2.850
+2026-12-13 11:03:14,175 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_8p1/phase_1 phase=1 loss=charbonnier beta=8.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:03:17,093 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_8p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.459699 seconds=2.899
+2026-12-13 11:03:17,095 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_8p6/phase_1 phase=1 loss=charbonnier beta=8.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:03:20,189 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_8p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.461026 seconds=3.074
+2026-12-13 11:03:20,192 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_9p1/phase_1 phase=1 loss=charbonnier beta=9.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:03:23,267 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_9p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.461843 seconds=3.055
+2026-12-13 11:03:23,269 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_9p6/phase_1 phase=1 loss=charbonnier beta=9.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:03:26,342 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_9p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.459510 seconds=3.053
+2026-12-13 11:03:26,345 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_10p1/phase_1 phase=1 loss=charbonnier beta=10.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:03:29,527 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_10p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.463448 seconds=3.163
+2026-12-13 11:03:29,530 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_10p6/phase_1 phase=1 loss=charbonnier beta=10.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:03:32,573 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_10p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.458750 seconds=3.024
+2026-12-13 11:03:32,576 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_11p1/phase_1 phase=1 loss=charbonnier beta=11.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:03:35,439 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_11p1/phase_1 epochs=33 best_epoch=13 validation_kappa=0.460716 seconds=2.843
+2026-12-13 11:03:35,443 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_11p6/phase_1 phase=1 loss=charbonnier beta=11.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:03:38,394 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_11p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.462887 seconds=2.930
+2026-12-13 11:03:38,397 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_12p1/phase_1 phase=1 loss=charbonnier beta=12.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:03:41,251 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_12p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.458987 seconds=2.835
+2026-12-13 11:03:41,254 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_12p6/phase_1 phase=1 loss=charbonnier beta=12.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:03:43,995 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_12p6/phase_1 epochs=33 best_epoch=13 validation_kappa=0.460094 seconds=2.723
+2026-12-13 11:03:43,998 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_13p1/phase_1 phase=1 loss=charbonnier beta=13.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:03:46,784 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_13p1/phase_1 epochs=33 best_epoch=13 validation_kappa=0.456921 seconds=2.765
+2026-12-13 11:03:46,788 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_13p6/phase_1 phase=1 loss=charbonnier beta=13.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:03:49,636 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_13p6/phase_1 epochs=33 best_epoch=13 validation_kappa=0.456895 seconds=2.830
+2026-12-13 11:03:49,640 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_14p1/phase_1 phase=1 loss=charbonnier beta=14.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:03:51,791 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_14p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.460858 seconds=2.131
+2026-12-13 11:03:51,794 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_14p6/phase_1 phase=1 loss=charbonnier beta=14.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:03:53,899 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_14p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.461675 seconds=2.086
+2026-12-13 11:03:53,902 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_15p1/phase_1 phase=1 loss=charbonnier beta=15.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:03:55,999 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_15p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.459900 seconds=2.079
+2026-12-13 11:03:56,004 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_15p6/phase_1 phase=1 loss=charbonnier beta=15.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:03:59,046 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_15p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.458549 seconds=3.023
+2026-12-13 11:03:59,050 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_16p1/phase_1 phase=1 loss=charbonnier beta=16.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:04:01,171 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_16p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.459489 seconds=2.101
+2026-12-13 11:04:01,175 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_16p6/phase_1 phase=1 loss=charbonnier beta=16.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:04:04,035 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_16p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.458248 seconds=2.842
+2026-12-13 11:04:04,039 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_17p1/phase_1 phase=1 loss=charbonnier beta=17.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:04:06,909 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_17p1/phase_1 epochs=33 best_epoch=13 validation_kappa=0.458522 seconds=2.851
+2026-12-13 11:04:06,913 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_17p6/phase_1 phase=1 loss=charbonnier beta=17.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:04:10,055 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_17p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.459361 seconds=3.123
+2026-12-13 11:04:10,060 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_18p1/phase_1 phase=1 loss=charbonnier beta=18.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:04:12,882 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_18p1/phase_1 epochs=33 best_epoch=13 validation_kappa=0.458898 seconds=2.802
+2026-12-13 11:04:12,887 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_18p6/phase_1 phase=1 loss=charbonnier beta=18.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:04:15,057 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_18p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.457722 seconds=2.151
+2026-12-13 11:04:15,061 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_19p1/phase_1 phase=1 loss=charbonnier beta=19.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:04:17,879 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_19p1/phase_1 epochs=33 best_epoch=13 validation_kappa=0.459131 seconds=2.799
+2026-12-13 11:04:17,883 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_19p6/phase_1 phase=1 loss=charbonnier beta=19.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:04:20,695 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/charbonnier/beta_19p6/phase_1 epochs=33 best_epoch=13 validation_kappa=0.456725 seconds=2.793
+2026-12-13 11:04:20,814 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_0p1/phase_1 phase=1 loss=cauchy beta=0.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:04:23,816 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_0p1/phase_1 epochs=35 best_epoch=15 validation_kappa=0.424291 seconds=2.982
+2026-12-13 11:04:23,821 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_0p6/phase_1 phase=1 loss=cauchy beta=0.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:04:26,771 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_0p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.450755 seconds=2.932
+2026-12-13 11:04:26,776 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_1p1/phase_1 phase=1 loss=cauchy beta=1.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:04:29,965 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_1p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.457129 seconds=3.170
+2026-12-13 11:04:29,971 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_1p6/phase_1 phase=1 loss=cauchy beta=1.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:04:32,658 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_1p6/phase_1 epochs=31 best_epoch=11 validation_kappa=0.455495 seconds=2.667
+2026-12-13 11:04:32,663 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_2p1/phase_1 phase=1 loss=cauchy beta=2.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:04:35,548 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_2p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.459373 seconds=2.867
+2026-12-13 11:04:35,553 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_2p6/phase_1 phase=1 loss=cauchy beta=2.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:04:38,644 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_2p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.456674 seconds=3.072
+2026-12-13 11:04:38,650 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_3p1/phase_1 phase=1 loss=cauchy beta=3.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:04:41,698 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_3p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.457320 seconds=3.028
+2026-12-13 11:04:41,703 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_3p6/phase_1 phase=1 loss=cauchy beta=3.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:04:44,578 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_3p6/phase_1 epochs=33 best_epoch=13 validation_kappa=0.459535 seconds=2.856
+2026-12-13 11:04:44,583 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_4p1/phase_1 phase=1 loss=cauchy beta=4.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:04:47,689 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_4p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.461140 seconds=3.087
+2026-12-13 11:04:47,694 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_4p6/phase_1 phase=1 loss=cauchy beta=4.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:04:50,609 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_4p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.459653 seconds=2.895
+2026-12-13 11:04:50,614 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_5p1/phase_1 phase=1 loss=cauchy beta=5.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:04:53,501 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_5p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.460887 seconds=2.869
+2026-12-13 11:04:53,506 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_5p6/phase_1 phase=1 loss=cauchy beta=5.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:04:56,474 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_5p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.458765 seconds=2.948
+2026-12-13 11:04:56,480 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_6p1/phase_1 phase=1 loss=cauchy beta=6.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:04:59,410 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_6p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.460461 seconds=2.912
+2026-12-13 11:04:59,417 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_6p6/phase_1 phase=1 loss=cauchy beta=6.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:05:02,355 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_6p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.460025 seconds=2.917
+2026-12-13 11:05:02,361 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_7p1/phase_1 phase=1 loss=cauchy beta=7.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:05:05,503 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_7p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.460660 seconds=3.122
+2026-12-13 11:05:05,509 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_7p6/phase_1 phase=1 loss=cauchy beta=7.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:05:08,478 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_7p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.458005 seconds=2.950
+2026-12-13 11:05:08,484 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_8p1/phase_1 phase=1 loss=cauchy beta=8.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:05:11,359 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_8p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.458778 seconds=2.854
+2026-12-13 11:05:11,365 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_8p6/phase_1 phase=1 loss=cauchy beta=8.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:05:14,434 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_8p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.461026 seconds=3.045
+2026-12-13 11:05:14,440 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_9p1/phase_1 phase=1 loss=cauchy beta=9.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:05:17,511 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_9p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.459626 seconds=3.053
+2026-12-13 11:05:17,517 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_9p6/phase_1 phase=1 loss=cauchy beta=9.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:05:20,567 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_9p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.459510 seconds=3.030
+2026-12-13 11:05:20,573 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_10p1/phase_1 phase=1 loss=cauchy beta=10.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:05:23,612 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_10p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.464546 seconds=3.021
+2026-12-13 11:05:23,619 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_10p6/phase_1 phase=1 loss=cauchy beta=10.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:05:26,676 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_10p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.458750 seconds=3.036
+2026-12-13 11:05:26,683 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_11p1/phase_1 phase=1 loss=cauchy beta=11.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:05:29,531 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_11p1/phase_1 epochs=33 best_epoch=13 validation_kappa=0.460716 seconds=2.828
+2026-12-13 11:05:29,538 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_11p6/phase_1 phase=1 loss=cauchy beta=11.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:05:32,436 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_11p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.462887 seconds=2.878
+2026-12-13 11:05:32,443 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_12p1/phase_1 phase=1 loss=cauchy beta=12.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:05:35,587 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_12p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.463586 seconds=3.125
+2026-12-13 11:05:35,594 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_12p6/phase_1 phase=1 loss=cauchy beta=12.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:05:35,630 WARNING Interrupted: completed stages preserved; unfinished stage restarts from epoch 1
+2026-12-13 11:06:17,843 INFO RUN mode=full_data n_features=35 seed=9845
+2026-12-13 11:06:18,026 INFO DATA {'feature_counts': {'phase_1': 35, 'phase_2': 23}, 'feature_selection_policy': 'union of all five author seeds', 'mode': 'full_data', 'monthly_rows': 29539, 'reference_rows': 10866, 'participants': 4036, 'splits': {'train': {'participants': 2589, 'reference_rows': 6988, 'phase1_class_counts': {0.0: 2633, 1.0: 2101, 2.0: 1253, 3.0: 654, 4.0: 347}, 'phase2_positive_count': 1497}, 'validation': {'participants': 647, 'reference_rows': 1665, 'phase1_class_counts': {0.0: 663, 1.0: 494, 2.0: 320, 3.0: 126, 4.0: 62}, 'phase2_positive_count': 320}, 'test': {'participants': 800, 'reference_rows': 2213, 'phase1_class_counts': {0.0: 906, 1.0: 625, 2.0: 368, 3.0: 201, 4.0: 113}, 'phase2_positive_count': 435}}}
+2026-12-13 11:06:18,460 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_12p6/phase_1 phase=1 loss=cauchy beta=12.6 features=35 hidden=[16] attempt=2
+2026-12-13 11:06:21,980 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_12p6/phase_1 epochs=33 best_epoch=13 validation_kappa=0.460094 seconds=2.805
+2026-12-13 11:06:21,987 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_13p1/phase_1 phase=1 loss=cauchy beta=13.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:06:24,831 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_13p1/phase_1 epochs=33 best_epoch=13 validation_kappa=0.456921 seconds=2.823
+2026-12-13 11:06:24,837 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_13p6/phase_1 phase=1 loss=cauchy beta=13.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:06:27,690 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_13p6/phase_1 epochs=33 best_epoch=13 validation_kappa=0.457460 seconds=2.835
+2026-12-13 11:06:27,697 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_14p1/phase_1 phase=1 loss=cauchy beta=14.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:06:29,856 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_14p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.460858 seconds=2.140
+2026-12-13 11:06:29,862 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_14p6/phase_1 phase=1 loss=cauchy beta=14.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:06:31,978 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_14p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.461675 seconds=2.097
+2026-12-13 11:06:31,985 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_15p1/phase_1 phase=1 loss=cauchy beta=15.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:06:34,122 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_15p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.459900 seconds=2.119
+2026-12-13 11:06:34,129 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_15p6/phase_1 phase=1 loss=cauchy beta=15.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:06:37,265 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_15p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.458549 seconds=3.116
+2026-12-13 11:06:37,272 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_16p1/phase_1 phase=1 loss=cauchy beta=16.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:06:39,398 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_16p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.459489 seconds=2.106
+2026-12-13 11:06:39,405 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_16p6/phase_1 phase=1 loss=cauchy beta=16.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:06:42,272 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_16p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.458248 seconds=2.846
+2026-12-13 11:06:42,279 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_17p1/phase_1 phase=1 loss=cauchy beta=17.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:06:45,195 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_17p1/phase_1 epochs=33 best_epoch=13 validation_kappa=0.458522 seconds=2.898
+2026-12-13 11:06:45,202 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_17p6/phase_1 phase=1 loss=cauchy beta=17.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:06:48,316 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_17p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.459361 seconds=3.094
+2026-12-13 11:06:48,323 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_18p1/phase_1 phase=1 loss=cauchy beta=18.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:06:51,104 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_18p1/phase_1 epochs=33 best_epoch=13 validation_kappa=0.458898 seconds=2.759
+2026-12-13 11:06:51,111 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_18p6/phase_1 phase=1 loss=cauchy beta=18.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:06:54,183 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_18p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.457989 seconds=3.054
+2026-12-13 11:06:54,191 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_19p1/phase_1 phase=1 loss=cauchy beta=19.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:06:56,982 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_19p1/phase_1 epochs=33 best_epoch=13 validation_kappa=0.459131 seconds=2.770
+2026-12-13 11:06:56,990 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_19p6/phase_1 phase=1 loss=cauchy beta=19.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:06:59,526 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/cauchy/beta_19p6/phase_1 epochs=29 best_epoch=9 validation_kappa=0.457899 seconds=2.516
+2026-12-13 11:06:59,622 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_0p1/phase_1 phase=1 loss=welsch beta=0.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:07:01,500 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_0p1/phase_1 epochs=21 best_epoch=1 validation_kappa=0.000000 seconds=1.857
+2026-12-13 11:07:01,508 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_0p6/phase_1 phase=1 loss=welsch beta=0.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:07:05,732 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_0p6/phase_1 epochs=48 best_epoch=28 validation_kappa=0.456603 seconds=4.204
+2026-12-13 11:07:05,741 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_1p1/phase_1 phase=1 loss=welsch beta=1.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:07:08,625 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_1p1/phase_1 epochs=33 best_epoch=13 validation_kappa=0.454826 seconds=2.866
+2026-12-13 11:07:08,633 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_1p6/phase_1 phase=1 loss=welsch beta=1.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:07:11,609 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_1p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.462808 seconds=2.957
+2026-12-13 11:07:11,617 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_2p1/phase_1 phase=1 loss=welsch beta=2.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:07:14,302 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_2p1/phase_1 epochs=31 best_epoch=11 validation_kappa=0.456547 seconds=2.665
+2026-12-13 11:07:14,311 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_2p6/phase_1 phase=1 loss=welsch beta=2.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:07:17,295 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_2p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.460116 seconds=2.960
+2026-12-13 11:07:17,304 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_3p1/phase_1 phase=1 loss=welsch beta=3.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:07:19,537 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_3p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.456672 seconds=2.212
+2026-12-13 11:07:19,546 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_3p6/phase_1 phase=1 loss=welsch beta=3.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:07:22,478 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_3p6/phase_1 epochs=33 best_epoch=13 validation_kappa=0.460262 seconds=2.914
+2026-12-13 11:07:22,487 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_4p1/phase_1 phase=1 loss=welsch beta=4.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:07:25,620 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_4p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.461934 seconds=3.112
+2026-12-13 11:07:25,628 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_4p6/phase_1 phase=1 loss=welsch beta=4.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:07:28,550 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_4p6/phase_1 epochs=33 best_epoch=13 validation_kappa=0.460700 seconds=2.902
+2026-12-13 11:07:28,559 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_5p1/phase_1 phase=1 loss=welsch beta=5.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:07:31,543 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_5p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.461880 seconds=2.964
+2026-12-13 11:07:31,552 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_5p6/phase_1 phase=1 loss=welsch beta=5.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:07:33,733 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_5p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.459606 seconds=2.160
+2026-12-13 11:07:33,741 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_6p1/phase_1 phase=1 loss=welsch beta=6.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:07:36,782 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_6p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.460287 seconds=3.021
+2026-12-13 11:07:36,791 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_6p6/phase_1 phase=1 loss=welsch beta=6.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:07:39,012 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_6p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.459716 seconds=2.201
+2026-12-13 11:07:39,023 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_7p1/phase_1 phase=1 loss=welsch beta=7.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:07:41,768 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_7p1/phase_1 epochs=31 best_epoch=11 validation_kappa=0.459207 seconds=2.725
+2026-12-13 11:07:41,778 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_7p6/phase_1 phase=1 loss=welsch beta=7.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:07:44,845 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_7p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.461053 seconds=3.047
+2026-12-13 11:07:44,854 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_8p1/phase_1 phase=1 loss=welsch beta=8.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:07:47,805 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_8p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.458778 seconds=2.933
+2026-12-13 11:07:47,814 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_8p6/phase_1 phase=1 loss=welsch beta=8.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:07:50,920 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_8p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.461026 seconds=3.086
+2026-12-13 11:07:50,930 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_9p1/phase_1 phase=1 loss=welsch beta=9.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:07:54,099 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_9p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.459626 seconds=3.150
+2026-12-13 11:07:54,109 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_9p6/phase_1 phase=1 loss=welsch beta=9.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:07:57,192 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_9p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.461364 seconds=3.062
+2026-12-13 11:07:57,202 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_10p1/phase_1 phase=1 loss=welsch beta=10.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:08:00,320 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_10p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.463448 seconds=3.100
+2026-12-13 11:08:00,331 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_10p6/phase_1 phase=1 loss=welsch beta=10.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:08:03,449 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_10p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.457905 seconds=3.099
+2026-12-13 11:08:03,459 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_11p1/phase_1 phase=1 loss=welsch beta=11.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:08:06,334 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_11p1/phase_1 epochs=33 best_epoch=13 validation_kappa=0.459602 seconds=2.857
+2026-12-13 11:08:06,344 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_11p6/phase_1 phase=1 loss=welsch beta=11.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:08:09,358 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_11p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.462887 seconds=2.994
+2026-12-13 11:08:09,370 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_12p1/phase_1 phase=1 loss=welsch beta=12.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:08:12,517 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_12p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.463586 seconds=3.127
+2026-12-13 11:08:12,527 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_12p6/phase_1 phase=1 loss=welsch beta=12.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:08:15,329 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_12p6/phase_1 epochs=33 best_epoch=13 validation_kappa=0.460094 seconds=2.783
+2026-12-13 11:08:15,339 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_13p1/phase_1 phase=1 loss=welsch beta=13.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:08:18,214 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_13p1/phase_1 epochs=33 best_epoch=13 validation_kappa=0.456921 seconds=2.856
+2026-12-13 11:08:18,224 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_13p6/phase_1 phase=1 loss=welsch beta=13.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:08:21,050 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_13p6/phase_1 epochs=33 best_epoch=13 validation_kappa=0.457460 seconds=2.807
+2026-12-13 11:08:21,060 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_14p1/phase_1 phase=1 loss=welsch beta=14.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:08:23,242 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_14p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.460858 seconds=2.163
+2026-12-13 11:08:23,253 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_14p6/phase_1 phase=1 loss=welsch beta=14.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:08:25,451 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_14p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.461675 seconds=2.175
+2026-12-13 11:08:25,461 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_15p1/phase_1 phase=1 loss=welsch beta=15.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:08:27,658 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_15p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.459900 seconds=2.178
+2026-12-13 11:08:27,669 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_15p6/phase_1 phase=1 loss=welsch beta=15.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:08:30,837 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_15p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.458549 seconds=3.149
+2026-12-13 11:08:30,848 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_16p1/phase_1 phase=1 loss=welsch beta=16.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:08:33,053 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_16p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.459489 seconds=2.187
+2026-12-13 11:08:33,064 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_16p6/phase_1 phase=1 loss=welsch beta=16.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:08:36,079 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_16p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.458248 seconds=2.995
+2026-12-13 11:08:36,090 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_17p1/phase_1 phase=1 loss=welsch beta=17.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:08:38,968 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_17p1/phase_1 epochs=33 best_epoch=13 validation_kappa=0.458522 seconds=2.856
+2026-12-13 11:08:38,979 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_17p6/phase_1 phase=1 loss=welsch beta=17.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:08:42,052 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_17p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.459361 seconds=3.055
+2026-12-13 11:08:42,063 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_18p1/phase_1 phase=1 loss=welsch beta=18.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:08:44,908 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_18p1/phase_1 epochs=33 best_epoch=13 validation_kappa=0.458898 seconds=2.826
+2026-12-13 11:08:44,919 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_18p6/phase_1 phase=1 loss=welsch beta=18.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:08:48,043 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_18p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.457989 seconds=3.103
+2026-12-13 11:08:48,054 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_19p1/phase_1 phase=1 loss=welsch beta=19.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:08:50,933 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_19p1/phase_1 epochs=33 best_epoch=13 validation_kappa=0.459131 seconds=2.859
+2026-12-13 11:08:50,945 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_19p6/phase_1 phase=1 loss=welsch beta=19.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:08:53,506 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/welsch/beta_19p6/phase_1 epochs=29 best_epoch=9 validation_kappa=0.457899 seconds=2.542
+2026-12-13 11:08:53,604 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_0p1/phase_1 phase=1 loss=andrews beta=0.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:08:55,539 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_0p1/phase_1 epochs=21 best_epoch=1 validation_kappa=0.000000 seconds=1.916
+2026-12-13 11:08:55,550 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_0p6/phase_1 phase=1 loss=andrews beta=0.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:08:58,656 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_0p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.452943 seconds=3.087
+2026-12-13 11:08:58,668 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_1p1/phase_1 phase=1 loss=andrews beta=1.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:09:01,584 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_1p1/phase_1 epochs=31 best_epoch=11 validation_kappa=0.458631 seconds=2.896
+2026-12-13 11:09:01,596 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_1p6/phase_1 phase=1 loss=andrews beta=1.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:09:04,763 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_1p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.457505 seconds=3.147
+2026-12-13 11:09:04,775 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_2p1/phase_1 phase=1 loss=andrews beta=2.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:09:07,706 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_2p1/phase_1 epochs=31 best_epoch=11 validation_kappa=0.458157 seconds=2.912
+2026-12-13 11:09:07,719 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_2p6/phase_1 phase=1 loss=andrews beta=2.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:09:10,813 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_2p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.460311 seconds=3.072
+2026-12-13 11:09:10,825 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_3p1/phase_1 phase=1 loss=andrews beta=3.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:09:13,776 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_3p1/phase_1 epochs=33 best_epoch=13 validation_kappa=0.460310 seconds=2.933
+2026-12-13 11:09:13,788 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_3p6/phase_1 phase=1 loss=andrews beta=3.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:09:16,020 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_3p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.457840 seconds=2.214
+2026-12-13 11:09:16,032 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_4p1/phase_1 phase=1 loss=andrews beta=4.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:09:19,016 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_4p1/phase_1 epochs=33 best_epoch=13 validation_kappa=0.459451 seconds=2.965
+2026-12-13 11:09:19,028 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_4p6/phase_1 phase=1 loss=andrews beta=4.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:09:22,116 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_4p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.461746 seconds=3.068
+2026-12-13 11:09:22,128 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_5p1/phase_1 phase=1 loss=andrews beta=5.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:09:25,347 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_5p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.463264 seconds=3.200
+2026-12-13 11:09:25,360 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_5p6/phase_1 phase=1 loss=andrews beta=5.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:09:28,554 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_5p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.462573 seconds=3.174
+2026-12-13 11:09:28,566 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_6p1/phase_1 phase=1 loss=andrews beta=6.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:09:31,637 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_6p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.460497 seconds=3.051
+2026-12-13 11:09:31,649 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_6p6/phase_1 phase=1 loss=andrews beta=6.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:09:34,751 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_6p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.462271 seconds=3.082
+2026-12-13 11:09:34,764 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_7p1/phase_1 phase=1 loss=andrews beta=7.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:09:37,876 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_7p1/phase_1 epochs=33 best_epoch=13 validation_kappa=0.459008 seconds=3.093
+2026-12-13 11:09:37,889 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_7p6/phase_1 phase=1 loss=andrews beta=7.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:09:41,123 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_7p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.463731 seconds=3.215
+2026-12-13 11:09:41,135 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_8p1/phase_1 phase=1 loss=andrews beta=8.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:09:43,406 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_8p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.460488 seconds=2.253
+2026-12-13 11:09:43,420 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_8p6/phase_1 phase=1 loss=andrews beta=8.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:09:45,721 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_8p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.458033 seconds=2.282
+2026-12-13 11:09:45,734 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_9p1/phase_1 phase=1 loss=andrews beta=9.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:09:48,014 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_9p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.458127 seconds=2.261
+2026-12-13 11:09:48,028 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_9p6/phase_1 phase=1 loss=andrews beta=9.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:09:50,322 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_9p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.458033 seconds=2.273
+2026-12-13 11:09:50,337 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_10p1/phase_1 phase=1 loss=andrews beta=10.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:09:52,625 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_10p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.458033 seconds=2.266
+2026-12-13 11:09:52,639 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_10p6/phase_1 phase=1 loss=andrews beta=10.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:09:55,644 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_10p6/phase_1 epochs=33 best_epoch=13 validation_kappa=0.457224 seconds=2.985
+2026-12-13 11:09:55,657 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_11p1/phase_1 phase=1 loss=andrews beta=11.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:09:58,915 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_11p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.459872 seconds=3.239
+2026-12-13 11:09:58,929 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_11p6/phase_1 phase=1 loss=andrews beta=11.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:10:02,205 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_11p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.458198 seconds=3.257
+2026-12-13 11:10:02,219 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_12p1/phase_1 phase=1 loss=andrews beta=12.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:10:04,514 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_12p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.457379 seconds=2.276
+2026-12-13 11:10:04,529 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_12p6/phase_1 phase=1 loss=andrews beta=12.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:10:06,840 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_12p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.457639 seconds=2.292
+2026-12-13 11:10:06,855 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_13p1/phase_1 phase=1 loss=andrews beta=13.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:10:09,899 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_13p1/phase_1 epochs=33 best_epoch=13 validation_kappa=0.456533 seconds=3.024
+2026-12-13 11:10:09,913 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_13p6/phase_1 phase=1 loss=andrews beta=13.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:10:12,958 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_13p6/phase_1 epochs=33 best_epoch=13 validation_kappa=0.460520 seconds=3.026
+2026-12-13 11:10:12,973 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_14p1/phase_1 phase=1 loss=andrews beta=14.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:10:16,036 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_14p1/phase_1 epochs=33 best_epoch=13 validation_kappa=0.456950 seconds=3.044
+2026-12-13 11:10:16,051 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_14p6/phase_1 phase=1 loss=andrews beta=14.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:10:19,060 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_14p6/phase_1 epochs=33 best_epoch=13 validation_kappa=0.457250 seconds=2.989
+2026-12-13 11:10:19,074 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_15p1/phase_1 phase=1 loss=andrews beta=15.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:10:22,031 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_15p1/phase_1 epochs=33 best_epoch=13 validation_kappa=0.457250 seconds=2.938
+2026-12-13 11:10:22,051 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_15p6/phase_1 phase=1 loss=andrews beta=15.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:10:24,981 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_15p6/phase_1 epochs=32 best_epoch=12 validation_kappa=0.454555 seconds=2.909
+2026-12-13 11:10:24,996 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_16p1/phase_1 phase=1 loss=andrews beta=16.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:10:28,047 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_16p1/phase_1 epochs=33 best_epoch=13 validation_kappa=0.459159 seconds=3.029
+2026-12-13 11:10:28,062 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_16p6/phase_1 phase=1 loss=andrews beta=16.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:10:31,123 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_16p6/phase_1 epochs=33 best_epoch=13 validation_kappa=0.459159 seconds=3.033
+2026-12-13 11:10:31,139 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_17p1/phase_1 phase=1 loss=andrews beta=17.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:10:34,508 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_17p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.459616 seconds=3.347
+2026-12-13 11:10:34,523 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_17p6/phase_1 phase=1 loss=andrews beta=17.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:10:37,900 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_17p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.459616 seconds=3.357
+2026-12-13 11:10:37,916 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_18p1/phase_1 phase=1 loss=andrews beta=18.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:10:41,144 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_18p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.464288 seconds=3.206
+2026-12-13 11:10:41,158 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_18p6/phase_1 phase=1 loss=andrews beta=18.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:10:44,360 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_18p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.460646 seconds=3.183
+2026-12-13 11:10:44,376 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_19p1/phase_1 phase=1 loss=andrews beta=19.1 features=35 hidden=[16] attempt=1
+2026-12-13 11:10:47,716 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_19p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.460646 seconds=3.320
+2026-12-13 11:10:47,731 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_19p6/phase_1 phase=1 loss=andrews beta=19.6 features=35 hidden=[16] attempt=1
+2026-12-13 11:10:51,049 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_1/andrews/beta_19p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.458428 seconds=3.298
+2026-12-13 11:10:51,152 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/ce/beta_none/phase_1 phase=1 loss=ce beta=None features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:10:53,425 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/ce/beta_none/phase_1 epochs=25 best_epoch=5 validation_kappa=0.459121 seconds=2.254
+2026-12-13 11:10:53,441 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/log_cosh/beta_none/phase_1 phase=1 loss=log_cosh beta=None features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:10:55,925 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/log_cosh/beta_none/phase_1 epochs=25 best_epoch=5 validation_kappa=0.460083 seconds=2.464
+2026-12-13 11:10:55,941 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_0p1/phase_1 phase=1 loss=charbonnier beta=0.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:10:59,321 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_0p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.445764 seconds=3.360
+2026-12-13 11:10:59,336 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_0p6/phase_1 phase=1 loss=charbonnier beta=0.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:11:02,872 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_0p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.470757 seconds=3.517
+2026-12-13 11:11:02,888 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_1p1/phase_1 phase=1 loss=charbonnier beta=1.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:11:06,549 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_1p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.465797 seconds=3.641
+2026-12-13 11:11:06,565 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_1p6/phase_1 phase=1 loss=charbonnier beta=1.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:11:09,044 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_1p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.463257 seconds=2.458
+2026-12-13 11:11:09,059 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_2p1/phase_1 phase=1 loss=charbonnier beta=2.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:11:12,588 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_2p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.472006 seconds=3.510
+2026-12-13 11:11:12,603 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_2p6/phase_1 phase=1 loss=charbonnier beta=2.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:11:16,151 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_2p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.466414 seconds=3.529
+2026-12-13 11:11:16,167 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_3p1/phase_1 phase=1 loss=charbonnier beta=3.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:11:18,666 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_3p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.466803 seconds=2.480
+2026-12-13 11:11:18,681 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_3p6/phase_1 phase=1 loss=charbonnier beta=3.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:11:22,333 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_3p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.466644 seconds=3.633
+2026-12-13 11:11:22,350 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_4p1/phase_1 phase=1 loss=charbonnier beta=4.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:11:24,814 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_4p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.468675 seconds=2.444
+2026-12-13 11:11:24,831 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_4p6/phase_1 phase=1 loss=charbonnier beta=4.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:11:28,431 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_4p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.470453 seconds=3.580
+2026-12-13 11:11:28,448 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_5p1/phase_1 phase=1 loss=charbonnier beta=5.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:11:32,025 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_5p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.469899 seconds=3.556
+2026-12-13 11:11:32,040 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_5p6/phase_1 phase=1 loss=charbonnier beta=5.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:11:35,648 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_5p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.467715 seconds=3.589
+2026-12-13 11:11:35,666 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_6p1/phase_1 phase=1 loss=charbonnier beta=6.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:11:38,212 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_6p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.467532 seconds=2.526
+2026-12-13 11:11:38,229 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_6p6/phase_1 phase=1 loss=charbonnier beta=6.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:11:41,674 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_6p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.466482 seconds=3.424
+2026-12-13 11:11:41,690 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_7p1/phase_1 phase=1 loss=charbonnier beta=7.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:11:45,973 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_7p1/phase_1 epochs=43 best_epoch=23 validation_kappa=0.468791 seconds=4.263
+2026-12-13 11:11:45,989 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_7p6/phase_1 phase=1 loss=charbonnier beta=7.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:11:48,530 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_7p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.466988 seconds=2.521
+2026-12-13 11:11:48,546 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_8p1/phase_1 phase=1 loss=charbonnier beta=8.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:11:50,983 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_8p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.464805 seconds=2.418
+2026-12-13 11:11:50,999 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_8p6/phase_1 phase=1 loss=charbonnier beta=8.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:11:54,595 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_8p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.472105 seconds=3.577
+2026-12-13 11:11:54,612 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_9p1/phase_1 phase=1 loss=charbonnier beta=9.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:11:58,166 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_9p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.469890 seconds=3.535
+2026-12-13 11:11:58,184 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_9p6/phase_1 phase=1 loss=charbonnier beta=9.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:12:01,608 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_9p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.470647 seconds=3.404
+2026-12-13 11:12:01,625 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_10p1/phase_1 phase=1 loss=charbonnier beta=10.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:12:04,116 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_10p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.464621 seconds=2.472
+2026-12-13 11:12:04,133 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_10p6/phase_1 phase=1 loss=charbonnier beta=10.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:12:06,634 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_10p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.468050 seconds=2.483
+2026-12-13 11:12:06,652 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_11p1/phase_1 phase=1 loss=charbonnier beta=11.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:12:10,224 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_11p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.471085 seconds=3.554
+2026-12-13 11:12:10,244 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_11p6/phase_1 phase=1 loss=charbonnier beta=11.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:12:13,752 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_11p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.470019 seconds=3.489
+2026-12-13 11:12:13,770 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_12p1/phase_1 phase=1 loss=charbonnier beta=12.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:12:16,227 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_12p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.467936 seconds=2.438
+2026-12-13 11:12:16,245 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_12p6/phase_1 phase=1 loss=charbonnier beta=12.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:12:20,418 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_12p6/phase_1 epochs=43 best_epoch=23 validation_kappa=0.467507 seconds=4.154
+2026-12-13 11:12:20,436 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_13p1/phase_1 phase=1 loss=charbonnier beta=13.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:12:23,932 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_13p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.468694 seconds=3.476
+2026-12-13 11:12:23,949 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_13p6/phase_1 phase=1 loss=charbonnier beta=13.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:12:26,444 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_13p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.465804 seconds=2.476
+2026-12-13 11:12:26,461 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_14p1/phase_1 phase=1 loss=charbonnier beta=14.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:12:29,008 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_14p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.464545 seconds=2.527
+2026-12-13 11:12:29,027 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_14p6/phase_1 phase=1 loss=charbonnier beta=14.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:12:31,562 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_14p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.469777 seconds=2.515
+2026-12-13 11:12:31,580 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_15p1/phase_1 phase=1 loss=charbonnier beta=15.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:12:35,075 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_15p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.470846 seconds=3.475
+2026-12-13 11:12:35,094 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_15p6/phase_1 phase=1 loss=charbonnier beta=15.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:12:38,787 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_15p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.468928 seconds=3.669
+2026-12-13 11:12:38,805 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_16p1/phase_1 phase=1 loss=charbonnier beta=16.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:12:42,295 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_16p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.474784 seconds=3.472
+2026-12-13 11:12:42,312 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_16p6/phase_1 phase=1 loss=charbonnier beta=16.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:12:45,870 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_16p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.470610 seconds=3.537
+2026-12-13 11:12:45,888 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_17p1/phase_1 phase=1 loss=charbonnier beta=17.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:12:49,263 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_17p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.467921 seconds=3.355
+2026-12-13 11:12:49,281 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_17p6/phase_1 phase=1 loss=charbonnier beta=17.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:12:51,772 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_17p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.467576 seconds=2.472
+2026-12-13 11:12:51,791 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_18p1/phase_1 phase=1 loss=charbonnier beta=18.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:12:54,303 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_18p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.467109 seconds=2.493
+2026-12-13 11:12:54,323 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_18p6/phase_1 phase=1 loss=charbonnier beta=18.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:12:57,939 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_18p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.472623 seconds=3.597
+2026-12-13 11:12:57,959 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_19p1/phase_1 phase=1 loss=charbonnier beta=19.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:13:01,481 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_19p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.468192 seconds=3.503
+2026-12-13 11:13:01,499 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_19p6/phase_1 phase=1 loss=charbonnier beta=19.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:13:03,992 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/charbonnier/beta_19p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.466680 seconds=2.474
+2026-12-13 11:13:04,098 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_0p1/phase_1 phase=1 loss=cauchy beta=0.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:13:07,535 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_0p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.375715 seconds=3.418
+2026-12-13 11:13:07,556 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_0p6/phase_1 phase=1 loss=cauchy beta=0.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:13:11,139 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_0p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.464896 seconds=3.562
+2026-12-13 11:13:11,159 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_1p1/phase_1 phase=1 loss=cauchy beta=1.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:13:14,810 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_1p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.464341 seconds=3.630
+2026-12-13 11:13:14,828 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_1p6/phase_1 phase=1 loss=cauchy beta=1.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:13:17,393 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_1p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.465180 seconds=2.546
+2026-12-13 11:13:17,413 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_2p1/phase_1 phase=1 loss=cauchy beta=2.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:13:19,964 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_2p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.469012 seconds=2.531
+2026-12-13 11:13:19,983 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_2p6/phase_1 phase=1 loss=cauchy beta=2.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:13:23,583 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_2p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.474001 seconds=3.580
+2026-12-13 11:13:23,601 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_3p1/phase_1 phase=1 loss=cauchy beta=3.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:13:27,126 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_3p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.471369 seconds=3.506
+2026-12-13 11:13:27,146 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_3p6/phase_1 phase=1 loss=cauchy beta=3.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:13:30,720 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_3p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.471690 seconds=3.553
+2026-12-13 11:13:30,739 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_4p1/phase_1 phase=1 loss=cauchy beta=4.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:13:33,224 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_4p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.467742 seconds=2.466
+2026-12-13 11:13:33,244 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_4p6/phase_1 phase=1 loss=cauchy beta=4.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:13:36,644 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_4p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.470015 seconds=3.380
+2026-12-13 11:13:36,664 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_5p1/phase_1 phase=1 loss=cauchy beta=5.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:13:40,086 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_5p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.467572 seconds=3.401
+2026-12-13 11:13:40,106 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_5p6/phase_1 phase=1 loss=cauchy beta=5.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:13:43,644 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_5p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.469460 seconds=3.520
+2026-12-13 11:13:43,664 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_6p1/phase_1 phase=1 loss=cauchy beta=6.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:13:47,187 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_6p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.470002 seconds=3.504
+2026-12-13 11:13:47,207 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_6p6/phase_1 phase=1 loss=cauchy beta=6.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:13:50,598 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_6p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.465289 seconds=3.372
+2026-12-13 11:13:50,618 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_7p1/phase_1 phase=1 loss=cauchy beta=7.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:13:54,163 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_7p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.471779 seconds=3.526
+2026-12-13 11:13:54,183 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_7p6/phase_1 phase=1 loss=cauchy beta=7.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:13:57,743 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_7p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.469522 seconds=3.541
+2026-12-13 11:13:57,763 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_8p1/phase_1 phase=1 loss=cauchy beta=8.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:14:01,094 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_8p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.466920 seconds=3.311
+2026-12-13 11:14:01,114 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_8p6/phase_1 phase=1 loss=cauchy beta=8.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:14:04,659 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_8p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.470455 seconds=3.526
+2026-12-13 11:14:04,679 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_9p1/phase_1 phase=1 loss=cauchy beta=9.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:14:08,330 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_9p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.470312 seconds=3.631
+2026-12-13 11:14:08,351 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_9p6/phase_1 phase=1 loss=cauchy beta=9.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:14:11,935 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_9p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.470138 seconds=3.562
+2026-12-13 11:14:11,955 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_10p1/phase_1 phase=1 loss=cauchy beta=10.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:14:14,411 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_10p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.464621 seconds=2.437
+2026-12-13 11:14:14,432 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_10p6/phase_1 phase=1 loss=cauchy beta=10.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:14:16,944 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_10p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.466140 seconds=2.493
+2026-12-13 11:14:16,964 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_11p1/phase_1 phase=1 loss=cauchy beta=11.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:14:20,535 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_11p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.470808 seconds=3.550
+2026-12-13 11:14:20,556 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_11p6/phase_1 phase=1 loss=cauchy beta=11.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:14:24,082 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_11p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.470019 seconds=3.507
+2026-12-13 11:14:24,103 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_12p1/phase_1 phase=1 loss=cauchy beta=12.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:14:26,577 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_12p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.467936 seconds=2.456
+2026-12-13 11:14:26,598 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_12p6/phase_1 phase=1 loss=cauchy beta=12.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:14:29,140 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_12p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.466586 seconds=2.523
+2026-12-13 11:14:29,163 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_13p1/phase_1 phase=1 loss=cauchy beta=13.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:14:32,769 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_13p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.468694 seconds=3.586
+2026-12-13 11:14:32,790 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_13p6/phase_1 phase=1 loss=cauchy beta=13.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:14:35,327 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_13p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.465804 seconds=2.516
+2026-12-13 11:14:35,353 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_14p1/phase_1 phase=1 loss=cauchy beta=14.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:14:37,896 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_14p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.464545 seconds=2.517
+2026-12-13 11:14:37,919 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_14p6/phase_1 phase=1 loss=cauchy beta=14.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:14:40,488 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_14p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.469777 seconds=2.549
+2026-12-13 11:14:40,510 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_15p1/phase_1 phase=1 loss=cauchy beta=15.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:14:44,077 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_15p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.470846 seconds=3.547
+2026-12-13 11:14:44,099 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_15p6/phase_1 phase=1 loss=cauchy beta=15.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:14:47,738 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_15p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.468928 seconds=3.619
+2026-12-13 11:14:47,759 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_16p1/phase_1 phase=1 loss=cauchy beta=16.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:14:51,361 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_16p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.474784 seconds=3.583
+2026-12-13 11:14:51,385 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_16p6/phase_1 phase=1 loss=cauchy beta=16.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:14:55,026 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_16p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.470610 seconds=3.622
+2026-12-13 11:14:55,048 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_17p1/phase_1 phase=1 loss=cauchy beta=17.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:14:58,441 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_17p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.467921 seconds=3.373
+2026-12-13 11:14:58,464 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_17p6/phase_1 phase=1 loss=cauchy beta=17.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:15:00,958 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_17p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.467576 seconds=2.473
+2026-12-13 11:15:00,980 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_18p1/phase_1 phase=1 loss=cauchy beta=18.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:15:03,539 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_18p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.467109 seconds=2.540
+2026-12-13 11:15:03,563 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_18p6/phase_1 phase=1 loss=cauchy beta=18.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:15:07,161 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_18p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.472623 seconds=3.578
+2026-12-13 11:15:07,186 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_19p1/phase_1 phase=1 loss=cauchy beta=19.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:15:10,768 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_19p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.468192 seconds=3.563
+2026-12-13 11:15:10,791 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_19p6/phase_1 phase=1 loss=cauchy beta=19.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:15:13,251 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/cauchy/beta_19p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.466680 seconds=2.441
+2026-12-13 11:15:13,361 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_0p1/phase_1 phase=1 loss=welsch beta=0.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:15:15,448 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_0p1/phase_1 epochs=21 best_epoch=1 validation_kappa=0.000000 seconds=2.064
+2026-12-13 11:15:15,473 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_0p6/phase_1 phase=1 loss=welsch beta=0.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:15:19,043 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_0p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.448664 seconds=3.548
+2026-12-13 11:15:19,065 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_1p1/phase_1 phase=1 loss=welsch beta=1.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:15:21,538 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_1p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.463297 seconds=2.454
+2026-12-13 11:15:21,560 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_1p6/phase_1 phase=1 loss=welsch beta=1.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:15:24,126 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_1p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.466613 seconds=2.547
+2026-12-13 11:15:24,150 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_2p1/phase_1 phase=1 loss=welsch beta=2.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:15:27,780 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_2p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.481169 seconds=3.610
+2026-12-13 11:15:27,802 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_2p6/phase_1 phase=1 loss=welsch beta=2.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:15:31,537 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_2p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.474843 seconds=3.716
+2026-12-13 11:15:31,561 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_3p1/phase_1 phase=1 loss=welsch beta=3.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:15:34,094 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_3p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.465528 seconds=2.512
+2026-12-13 11:15:34,116 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_3p6/phase_1 phase=1 loss=welsch beta=3.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:15:36,690 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_3p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.470034 seconds=2.555
+2026-12-13 11:15:36,713 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_4p1/phase_1 phase=1 loss=welsch beta=4.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:15:40,136 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_4p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.470696 seconds=3.404
+2026-12-13 11:15:40,159 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_4p6/phase_1 phase=1 loss=welsch beta=4.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:15:43,749 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_4p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.471192 seconds=3.571
+2026-12-13 11:15:43,773 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_5p1/phase_1 phase=1 loss=welsch beta=5.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:15:47,211 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_5p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.469588 seconds=3.420
+2026-12-13 11:15:47,236 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_5p6/phase_1 phase=1 loss=welsch beta=5.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:15:50,775 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_5p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.469237 seconds=3.519
+2026-12-13 11:15:50,800 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_6p1/phase_1 phase=1 loss=welsch beta=6.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:15:54,394 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_6p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.470703 seconds=3.574
+2026-12-13 11:15:54,417 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_6p6/phase_1 phase=1 loss=welsch beta=6.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:15:57,765 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_6p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.465289 seconds=3.329
+2026-12-13 11:15:57,790 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_7p1/phase_1 phase=1 loss=welsch beta=7.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:16:00,341 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_7p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.465559 seconds=2.531
+2026-12-13 11:16:00,364 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_7p6/phase_1 phase=1 loss=welsch beta=7.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:16:04,027 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_7p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.468042 seconds=3.642
+2026-12-13 11:16:04,052 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_8p1/phase_1 phase=1 loss=welsch beta=8.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:16:07,526 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_8p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.468390 seconds=3.455
+2026-12-13 11:16:07,550 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_8p6/phase_1 phase=1 loss=welsch beta=8.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:16:11,127 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_8p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.470455 seconds=3.557
+2026-12-13 11:16:11,150 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_9p1/phase_1 phase=1 loss=welsch beta=9.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:16:14,674 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_9p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.479286 seconds=3.505
+2026-12-13 11:16:14,698 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_9p6/phase_1 phase=1 loss=welsch beta=9.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:16:18,264 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_9p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.470138 seconds=3.548
+2026-12-13 11:16:18,288 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_10p1/phase_1 phase=1 loss=welsch beta=10.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:16:20,769 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_10p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.464621 seconds=2.462
+2026-12-13 11:16:20,793 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_10p6/phase_1 phase=1 loss=welsch beta=10.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:16:23,266 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_10p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.466140 seconds=2.454
+2026-12-13 11:16:23,292 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_11p1/phase_1 phase=1 loss=welsch beta=11.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:16:26,827 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_11p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.469637 seconds=3.515
+2026-12-13 11:16:26,851 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_11p6/phase_1 phase=1 loss=welsch beta=11.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:16:30,540 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_11p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.470019 seconds=3.671
+2026-12-13 11:16:30,566 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_12p1/phase_1 phase=1 loss=welsch beta=12.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:16:33,196 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_12p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.467936 seconds=2.610
+2026-12-13 11:16:33,221 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_12p6/phase_1 phase=1 loss=welsch beta=12.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:16:35,784 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_12p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.466586 seconds=2.543
+2026-12-13 11:16:35,808 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_13p1/phase_1 phase=1 loss=welsch beta=13.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:16:39,377 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_13p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.468694 seconds=3.551
+2026-12-13 11:16:39,402 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_13p6/phase_1 phase=1 loss=welsch beta=13.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:16:41,912 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_13p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.465804 seconds=2.491
+2026-12-13 11:16:41,938 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_14p1/phase_1 phase=1 loss=welsch beta=14.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:16:44,437 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_14p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.464545 seconds=2.480
+2026-12-13 11:16:44,462 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_14p6/phase_1 phase=1 loss=welsch beta=14.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:16:47,019 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_14p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.469873 seconds=2.538
+2026-12-13 11:16:47,045 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_15p1/phase_1 phase=1 loss=welsch beta=15.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:16:50,661 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_15p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.470846 seconds=3.596
+2026-12-13 11:16:50,688 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_15p6/phase_1 phase=1 loss=welsch beta=15.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:16:54,297 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_15p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.468928 seconds=3.590
+2026-12-13 11:16:54,322 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_16p1/phase_1 phase=1 loss=welsch beta=16.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:16:57,890 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_16p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.474784 seconds=3.550
+2026-12-13 11:16:57,916 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_16p6/phase_1 phase=1 loss=welsch beta=16.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:17:01,512 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_16p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.470610 seconds=3.577
+2026-12-13 11:17:01,538 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_17p1/phase_1 phase=1 loss=welsch beta=17.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:17:04,919 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_17p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.467921 seconds=3.363
+2026-12-13 11:17:04,946 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_17p6/phase_1 phase=1 loss=welsch beta=17.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:17:07,587 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_17p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.467576 seconds=2.622
+2026-12-13 11:17:07,613 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_18p1/phase_1 phase=1 loss=welsch beta=18.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:17:10,139 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_18p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.467109 seconds=2.505
+2026-12-13 11:17:10,164 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_18p6/phase_1 phase=1 loss=welsch beta=18.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:17:13,766 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_18p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.472623 seconds=3.583
+2026-12-13 11:17:13,792 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_19p1/phase_1 phase=1 loss=welsch beta=19.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:17:17,422 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_19p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.468192 seconds=3.609
+2026-12-13 11:17:17,451 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_19p6/phase_1 phase=1 loss=welsch beta=19.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:17:20,026 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/welsch/beta_19p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.466680 seconds=2.556
+2026-12-13 11:17:20,134 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_0p1/phase_1 phase=1 loss=andrews beta=0.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:17:22,321 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_0p1/phase_1 epochs=21 best_epoch=1 validation_kappa=0.000000 seconds=2.167
+2026-12-13 11:17:22,348 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_0p6/phase_1 phase=1 loss=andrews beta=0.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:17:26,163 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_0p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.464222 seconds=3.796
+2026-12-13 11:17:26,189 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_1p1/phase_1 phase=1 loss=andrews beta=1.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:17:29,999 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_1p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.469809 seconds=3.791
+2026-12-13 11:17:30,025 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_1p6/phase_1 phase=1 loss=andrews beta=1.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:17:33,755 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_1p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.470376 seconds=3.711
+2026-12-13 11:17:33,783 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_2p1/phase_1 phase=1 loss=andrews beta=2.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:17:37,601 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_2p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.470728 seconds=3.798
+2026-12-13 11:17:37,627 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_2p6/phase_1 phase=1 loss=andrews beta=2.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:17:40,202 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_2p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.465796 seconds=2.556
+2026-12-13 11:17:40,231 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_3p1/phase_1 phase=1 loss=andrews beta=3.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:17:44,095 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_3p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.469407 seconds=3.845
+2026-12-13 11:17:44,123 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_3p6/phase_1 phase=1 loss=andrews beta=3.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:17:46,782 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_3p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.465257 seconds=2.639
+2026-12-13 11:17:46,809 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_4p1/phase_1 phase=1 loss=andrews beta=4.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:17:49,413 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_4p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.465494 seconds=2.584
+2026-12-13 11:17:49,440 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_4p6/phase_1 phase=1 loss=andrews beta=4.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:17:52,957 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_4p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.471036 seconds=3.498
+2026-12-13 11:17:52,983 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_5p1/phase_1 phase=1 loss=andrews beta=5.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:17:55,551 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_5p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.467492 seconds=2.549
+2026-12-13 11:17:55,577 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_5p6/phase_1 phase=1 loss=andrews beta=5.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:17:59,209 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_5p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.466789 seconds=3.613
+2026-12-13 11:17:59,236 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_6p1/phase_1 phase=1 loss=andrews beta=6.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:18:02,998 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_6p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.474179 seconds=3.743
+2026-12-13 11:18:03,027 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_6p6/phase_1 phase=1 loss=andrews beta=6.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:18:05,695 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_6p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.468606 seconds=2.648
+2026-12-13 11:18:05,723 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_7p1/phase_1 phase=1 loss=andrews beta=7.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:18:09,514 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_7p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.467160 seconds=3.772
+2026-12-13 11:18:09,541 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_7p6/phase_1 phase=1 loss=andrews beta=7.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:18:13,065 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_7p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.467126 seconds=3.506
+2026-12-13 11:18:13,092 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_8p1/phase_1 phase=1 loss=andrews beta=8.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:18:15,758 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_8p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.466253 seconds=2.647
+2026-12-13 11:18:15,788 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_8p6/phase_1 phase=1 loss=andrews beta=8.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:18:18,448 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_8p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.466501 seconds=2.639
+2026-12-13 11:18:18,481 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_9p1/phase_1 phase=1 loss=andrews beta=9.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:18:21,075 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_9p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.466497 seconds=2.573
+2026-12-13 11:18:21,104 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_9p6/phase_1 phase=1 loss=andrews beta=9.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:18:24,905 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_9p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.466889 seconds=3.781
+2026-12-13 11:18:24,934 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_10p1/phase_1 phase=1 loss=andrews beta=10.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:18:27,567 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_10p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.467304 seconds=2.614
+2026-12-13 11:18:27,597 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_10p6/phase_1 phase=1 loss=andrews beta=10.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:18:30,267 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_10p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.465237 seconds=2.650
+2026-12-13 11:18:30,295 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_11p1/phase_1 phase=1 loss=andrews beta=11.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:18:33,870 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_11p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.467256 seconds=3.556
+2026-12-13 11:18:33,898 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_11p6/phase_1 phase=1 loss=andrews beta=11.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:18:37,575 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_11p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.466281 seconds=3.658
+2026-12-13 11:18:37,605 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_12p1/phase_1 phase=1 loss=andrews beta=12.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:18:41,416 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_12p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.464318 seconds=3.791
+2026-12-13 11:18:41,446 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_12p6/phase_1 phase=1 loss=andrews beta=12.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:18:45,188 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_12p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.467948 seconds=3.721
+2026-12-13 11:18:45,218 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_13p1/phase_1 phase=1 loss=andrews beta=13.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:18:48,737 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_13p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.464228 seconds=3.500
+2026-12-13 11:18:48,765 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_13p6/phase_1 phase=1 loss=andrews beta=13.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:18:52,532 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_13p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.465369 seconds=3.748
+2026-12-13 11:18:52,560 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_14p1/phase_1 phase=1 loss=andrews beta=14.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:18:56,055 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_14p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.464157 seconds=3.475
+2026-12-13 11:18:56,083 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_14p6/phase_1 phase=1 loss=andrews beta=14.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:18:59,842 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_14p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.464946 seconds=3.740
+2026-12-13 11:18:59,871 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_15p1/phase_1 phase=1 loss=andrews beta=15.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:19:03,629 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_15p1/phase_1 epochs=36 best_epoch=16 validation_kappa=0.468264 seconds=3.739
+2026-12-13 11:19:03,659 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_15p6/phase_1 phase=1 loss=andrews beta=15.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:19:07,307 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_15p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.465150 seconds=3.628
+2026-12-13 11:19:07,339 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_16p1/phase_1 phase=1 loss=andrews beta=16.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:19:09,987 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_16p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.466054 seconds=2.627
+2026-12-13 11:19:10,018 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_16p6/phase_1 phase=1 loss=andrews beta=16.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:19:12,618 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_16p6/phase_1 epochs=25 best_epoch=5 validation_kappa=0.466054 seconds=2.579
+2026-12-13 11:19:12,646 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_17p1/phase_1 phase=1 loss=andrews beta=17.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:19:15,262 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_17p1/phase_1 epochs=25 best_epoch=5 validation_kappa=0.466991 seconds=2.597
+2026-12-13 11:19:15,293 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_17p6/phase_1 phase=1 loss=andrews beta=17.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:19:18,850 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_17p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.468175 seconds=3.536
+2026-12-13 11:19:18,878 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_18p1/phase_1 phase=1 loss=andrews beta=18.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:19:22,364 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_18p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.468577 seconds=3.467
+2026-12-13 11:19:22,394 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_18p6/phase_1 phase=1 loss=andrews beta=18.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:19:26,111 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_18p6/phase_1 epochs=36 best_epoch=16 validation_kappa=0.469668 seconds=3.699
+2026-12-13 11:19:26,141 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_19p1/phase_1 phase=1 loss=andrews beta=19.1 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:19:29,742 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_19p1/phase_1 epochs=34 best_epoch=14 validation_kappa=0.469425 seconds=3.583
+2026-12-13 11:19:29,771 INFO START /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_19p6/phase_1 phase=1 loss=andrews beta=19.6 features=35 hidden=[16, 8] attempt=1
+2026-12-13 11:19:33,319 INFO COMPLETE /home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide/layers_2/andrews/beta_19p6/phase_1 epochs=34 best_epoch=14 validation_kappa=0.471156 seconds=3.529
+2026-12-13 11:19:36,349 INFO RUN COMPLETE requested_phase=1 phase_1_models=324 phase_2_models=0 output=/home/monokushkye/psyche_robust_nn/outputs/grid_35_300_wide
