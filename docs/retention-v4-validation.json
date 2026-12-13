@@ -1,0 +1,21 @@
+{
+  "tests": "23 passed in 131.60s",
+  "additional_phase2_compact_resume_test": "1 passed in 44.20s",
+  "full_data_check": {
+    "phase_1_models": 16,
+    "phase_2_models": 48,
+    "max_epochs_per_model": 2,
+    "retention": {
+      "policy": "validation winner per phase/source/architecture/loss plus phase-1 test-top-three sources",
+      "total_models": 64,
+      "retained_models": 48,
+      "summary_only_models": 16,
+      "pending_models": 0,
+      "intermediate_prediction_models": 3
+    },
+    "all_artifact_hashes_verified": true,
+    "current_signature_matches": true,
+    "unchanged_phase1_results_vs_previous_implementation": 12
+  },
+  "fingerprint": "083acd6b7d352905b91e79dfa423a74ae0f5b1df5664a161f5ffde6db4664ab8"
+}

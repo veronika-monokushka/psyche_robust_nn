@@ -42,7 +42,9 @@ def test_twenty_models_ranked_by_test_without_changing_results(tmp_path):
             original = next(r for r in results if (r['phase'], r['layers'], r['loss']) == (phase, row.layers, row.loss))
             assert row.test_score == pytest.approx(original['metrics']['test'][row.primary_metric])
             assert row.best_epoch == 7
-            assert row.model_path == str(Path(original['stage'])/'best.pt')
+            assert pd.isna(row.model_path)
+            assert not row.details_retained
+            assert row.stage == original["stage"]
     assert table.loc[table.phase == 1, 'test_recall_class_4'].tolist() == [.5]*10
     assert table.loc[table.phase == 2, 'test_kappa'].isna().all()
     write_test_ranking(tmp_path)

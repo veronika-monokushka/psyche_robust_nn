@@ -25,7 +25,9 @@ def write_test_ranking(root, results=None):
         row = {"phase": phase, "layers": result["layers"], "loss": result["loss"],
                "beta": result["beta"], "best_epoch": result["best_epoch"],
                "epoch_selected_by": "validation", "primary_metric": primary,
-               "test_score": metrics[primary], "model_path": str(Path(result["stage"])/"best.pt")}
+               "test_score": metrics[primary], "stage": result["stage"],
+               "model_path": str(Path(result["stage"])/"best.pt") if (root/result["stage"]/"best.pt").exists() else "",
+               "details_retained": (root/result["stage"]/"best.pt").exists()}
         row.update({k: result[k] for k in result if k.startswith("source_") or k == "selection_uses_test"})
         row.update({f"test_{k}": v for k, v in metrics.items() if not isinstance(v, list)})
         for k, value in enumerate(metrics.get("recall_per_class", [])):
