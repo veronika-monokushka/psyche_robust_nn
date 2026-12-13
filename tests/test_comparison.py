@@ -40,3 +40,21 @@ def test_report_tables_images_and_missing_phase(tmp_path):
         assert f"]({image.name})" in text
         with Image.open(image) as im:
             im.verify()
+
+
+def test_curves_match_table_winners_only(tmp_path):
+    rows = [row(1, 1, "cauchy", 1, .50), row(1, 1, "cauchy", 2, .51),
+            row(1, 2, "ce", None, .49),
+            row(2, 1, "cauchy", 1, .32, "source_01"),
+            row(2, 1, "cauchy", 2, .38, "source_02"),
+            row(2, 1, "cauchy", 3, .38, "source_03")]
+    for r in rows:
+        stage = tmp_path/r["stage"]
+        stage.mkdir(parents=True, exist_ok=True)
+        (stage/"learning_curves.png").write_bytes(b"existing curve")
+    text = write_comparison(tmp_path, rows).read_text()
+    selected = {r["stage"] for phase in (1, 2)
+                for r in comparison_data(rows, phase)[2].values()}
+    for r in rows:
+        assert (f"({r['stage']}/learning_curves.png)" in text) == (r["stage"] in selected)
+    assert text.count("#### Фаза") == len(selected) == 3

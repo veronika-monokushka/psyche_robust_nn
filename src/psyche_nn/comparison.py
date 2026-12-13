@@ -94,11 +94,16 @@ def write_comparison(root, results=None):
         finally:
             plt.close(fig)
         lines += ["", f"![Фаза {phase}: {label}]({image})", ""]
-    lines += ["## Кривые обучения всех моделей", "",
+    lines += ["## Кривые обучения моделей из таблиц", "",
+              "Для каждой пары «потеря + число скрытых слоёв» показан тот же вариант, "
+              "который выбран в таблице по test (с тем же β и источником первой фазы).",
+              "",
               "Train/validation loss и основная validation-метрика по эпохам. "
               "Вертикальная отметка показывает лучшую эпоху.", ""]
     for phase in (1, 2):
-        phase_rows = [r for r in results if r["phase"] == phase]
+        _, losses, winners = comparison_data(results, phase)
+        phase_rows = [winners[(loss, layers)] for loss in losses for layers in (1, 2)
+                      if (loss, layers) in winners]
         if not phase_rows:
             continue
         lines += [f"### Фаза {phase}", ""]

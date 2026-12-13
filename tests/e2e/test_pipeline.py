@@ -142,8 +142,11 @@ def verify_output(path, root, phase2=True):
     assert len(list(root.rglob("history.json"))) == len(keep)
     assert len(list(root.rglob("learning_curves.png"))) == count1+count2
     report = (root/"comparison.md").read_text()
+    from psyche_nn.comparison import comparison_data
+    selected_stages = {r["stage"] for phase in (1, 2)
+                       for r in comparison_data(results, phase)[2].values()}
     for r in results:
-        assert f"({r['stage']}/learning_curves.png)" in report
+        assert (f"({r['stage']}/learning_curves.png)" in report) == (r["stage"] in selected_stages)
     assert len(list(root.rglob("intermediate_predictions.parquet"))) == len(sources)
     assert sum(ranking.details_retained) == len(keep)
     assert ranking.loc[~ranking.details_retained, "model_path"].isna().all()
