@@ -94,6 +94,28 @@ def write_comparison(root, results=None):
         finally:
             plt.close(fig)
         lines += ["", f"![Фаза {phase}: {label}]({image})", ""]
+    lines += ["## Кривые обучения всех моделей", "",
+              "Train/validation loss и основная validation-метрика по эпохам. "
+              "Вертикальная отметка показывает лучшую эпоху.", ""]
+    for phase in (1, 2):
+        phase_rows = [r for r in results if r["phase"] == phase]
+        if not phase_rows:
+            continue
+        lines += [f"### Фаза {phase}", ""]
+        for r in phase_rows:
+            beta = "без β" if r["beta"] is None else f"β={r['beta']:g}"
+            source = f" · {r['source_id']}" if r.get("source_id") else ""
+            caption = (f"Фаза {phase} · {r['layers']} скрыт. слоя · "
+                       f"{LOSS_LABELS[r['loss']]} · {beta}{source}")
+            lines += [f"#### {caption}", ""]
+            curve = Path(r["stage"])/"learning_curves.png"
+            if not (root/curve).exists() and (root/r["stage"]/"history.json").exists():
+                from .plots import learning_curves
+                learning_curves(root/r["stage"])
+            if (root/curve).exists():
+                lines += [f"![{caption}]({curve.as_posix()})", ""]
+            else:
+                lines += ["Кривая недоступна: PNG и история эпох не сохранены в этом запуске.", ""]
     output = root/"comparison.md"
     atomic_write(output, lambda p: p.write_text("\n".join(lines)+"\n", encoding="utf-8"))
     return output

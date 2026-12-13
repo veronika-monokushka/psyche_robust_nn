@@ -39,5 +39,24 @@
     "max_participants": 128,
     "test_participants": 24,
     "validation_participants": 20
+  },
+  "top_k": 3,
+  "loss_names": [
+    "ce",
+    "log_cosh",
+    "charbonnier",
+    "cauchy",
+    "welsch",
+    "andrews"
+  ],
+  "architectures": {
+    "phase_1": [
+      1,
+      2
+    ],
+    "phase_2": [
+      1,
+      2
+    ]
   }
 }

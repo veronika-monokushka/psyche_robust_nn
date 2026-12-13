@@ -41,9 +41,9 @@ def execute(path, phase="all", expected=0):
 
 def verify_output(path, root, phase2=True):
     cfg = load_config(path)
-    count1 = 2*sum(len(v) for v in cfg["grid"].values())
-    count_sources = min(3, count1)
-    count2 = count_sources*count1 if phase2 else 0
+    count1 = len(cfg["architectures"]["phase_1"])*sum(len(v) for v in cfg["grid"].values())
+    count_sources = min(cfg["top_k"], count1)
+    count2 = count_sources*len(cfg["architectures"]["phase_2"])*sum(len(v) for v in cfg["grid"].values()) if phase2 else 0
     assert read_json(root/"run_status.json")["status"] == ("complete" if phase2 else "phase_1_complete")
     split = read_json(root/"splits.json")["participants"]
     a, b, c = map(set, [split["train"], split["validation"], split["test"]])
@@ -54,7 +54,7 @@ def verify_output(path, root, phase2=True):
     second = [r for r in results if r["phase"] == 2]
     assert len(first) == count1 and len(second) == count2
     sources = read_json(root/"top3_phase1.json")
-    assert [s["stage"] for s in sources] == [r["stage"] for r in sorted(first, key=lambda r: r["metrics"]["test"]["kappa"], reverse=True)[:3]]
+    assert [s["stage"] for s in sources] == [r["stage"] for r in sorted(first, key=lambda r: r["metrics"]["test"]["kappa"], reverse=True)[:cfg["top_k"]]]
     assert all(s["selected_by"] == "phase_1.test.kappa" and s["selection_uses_test"] for s in sources)
     groups = {}
     for r in results:
@@ -75,7 +75,7 @@ def verify_output(path, root, phase2=True):
         assert not (stage/"history.csv").exists()
         if r["stage"] not in keep:
             assert state["retention"] == "summary_only"
-            assert set(p.name for p in stage.iterdir()) <= {"result.json", "status.json", "input_provenance.json"}
+            assert set(p.name for p in stage.iterdir()) <= {"result.json", "status.json", "input_provenance.json", "learning_curves.png"}
             assert all(split in r["metrics"] for split in ("train", "validation", "test"))
             continue
         assert state["retention"] == "retained"
@@ -122,9 +122,10 @@ def verify_output(path, root, phase2=True):
             assert np.allclose(replay, saved.probability_1.to_numpy())
         assert (stage/"learning_curves.png").stat().st_size > 100
     # Every source is crossed with EVERY target architecture/loss/beta.
-    expected = {(layers, loss, beta) for layers in (1, 2) for loss, betas in cfg["grid"].items() for beta in betas}
+    expected = {(layers, loss, beta) for layers in cfg["architectures"]["phase_1"] for loss, betas in cfg["grid"].items() for beta in betas}
+    expected2 = {(layers, loss, beta) for layers in cfg["architectures"]["phase_2"] for loss, betas in cfg["grid"].items() for beta in betas}
     for source in sources if phase2 else []:
-        assert {(r["layers"], r["loss"], r["beta"]) for r in second if r["source_id"] == source["source_id"]} == expected
+        assert {(r["layers"], r["loss"], r["beta"]) for r in second if r["source_id"] == source["source_id"]} == expected2
     assert {(r["layers"], r["loss"], r["beta"]) for r in first} == expected
     log = (root/"run.log").read_text()
     assert "INFO EPOCH " not in log and "EARLY STOP" not in log
@@ -139,7 +140,10 @@ def verify_output(path, root, phase2=True):
         assert group.rank_in_phase.tolist() == list(range(1, len(group)+1))
     assert len(list(root.rglob("best.pt"))) == len(keep)
     assert len(list(root.rglob("history.json"))) == len(keep)
-    assert len(list(root.rglob("learning_curves.png"))) == len(keep)
+    assert len(list(root.rglob("learning_curves.png"))) == count1+count2
+    report = (root/"comparison.md").read_text()
+    for r in results:
+        assert f"({r['stage']}/learning_curves.png)" in report
     assert len(list(root.rglob("intermediate_predictions.parquet"))) == len(sources)
     assert sum(ranking.details_retained) == len(keep)
     assert ranking.loc[~ranking.details_retained, "model_path"].isna().all()
@@ -281,3 +285,56 @@ def test_union_all_six_losses_full_products_and_quiet_logs(tmp_path):
     assert 48 <= len(list(root.rglob("best.pt"))) <= 51
     assert "INFO EPOCH " not in proc.stderr
     assert read_json(root/"data_summary.json")["feature_counts"] == {"phase_1": 35, "phase_2": 23}
+
+
+def test_configurable_top_k_one_source(tmp_path):
+    path, root = make_config(tmp_path, 35, {"ce": None})
+    raw = json.loads(path.read_text())
+    raw["top_k"] = 1
+    path.write_text(json.dumps(raw))
+    execute(path)
+    results = verify_output(path, root)
+    assert len(read_json(root/"top3_phase1.json")) == 1
+    assert len(read_json(root/"results.json")) == 4
+
+
+def test_selected_losses_apply_to_both_phases(tmp_path):
+    path, root = make_config(tmp_path, 35, {"ce": None, "log_cosh": None, "cauchy": {"value": 2.0}})
+    raw = json.loads(path.read_text())
+    raw.update(top_k=1, loss_names=["log_cosh", "ce"])
+    path.write_text(json.dumps(raw))
+    execute(path)
+    verify_output(path, root)
+    rows = read_json(root/"results.json")
+    assert len(rows) == 8
+    for phase in (1, 2):
+        assert {r["loss"] for r in rows if r["phase"] == phase} == {"ce", "log_cosh"}
+    assert not list(root.rglob("cauchy"))
+
+
+def test_single_architecture_phase1_then_phase2(tmp_path):
+    path, root = make_config(tmp_path, 35, {"ce": None})
+    raw = json.loads(path.read_text())
+    raw.update(architectures=[1], top_k=1)
+    path.write_text(json.dumps(raw))
+    execute(path, phase="1")
+    verify_output(path, root, phase2=False)
+    execute(path, phase="2")
+    verify_output(path, root)
+    rows = read_json(root/"results.json")
+    assert len(rows) == 2
+    assert {r["layers"] for r in rows} == {1}
+    assert not list(root.rglob("layers_2"))
+
+
+def test_different_architectures_by_phase(tmp_path):
+    path, root = make_config(tmp_path, 35, {"ce": None})
+    raw = json.loads(path.read_text())
+    raw.update(architectures={"phase_1": [1], "phase_2": [2]}, top_k=1)
+    path.write_text(json.dumps(raw))
+    execute(path, phase="1")
+    verify_output(path, root, phase2=False)
+    execute(path, phase="2")
+    verify_output(path, root)
+    rows = read_json(root/"results.json")
+    assert [(r["phase"], r["layers"]) for r in rows] == [(1, 1), (2, 2)]

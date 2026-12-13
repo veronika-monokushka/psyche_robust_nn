@@ -7,7 +7,7 @@
     "phase_1": {
       "batch_size": 16,
       "max_epochs": 300,
-      "patience": 20,
+      "patience": 40,
       "learning_rate": 0.0001,
       "weight_decay": 0.0001,
       "device": "cpu",
@@ -16,7 +16,7 @@
     "phase_2": {
       "batch_size": 16,
       "max_epochs": 300,
-      "patience": 20,
+      "patience": 40,
       "learning_rate": 0.0001,
       "weight_decay": 0.0001,
       "device": "cpu",
@@ -46,5 +46,24 @@
       "max": 19.6,
       "step": 0.5
     }
+  },
+  "top_k": 3,
+  "loss_names": [
+    "ce",
+    "log_cosh",
+    "charbonnier",
+    "cauchy",
+    "welsch",
+    "andrews"
+  ],
+  "architectures": {
+    "phase_1": [
+      1,
+      2
+    ],
+    "phase_2": [
+      1,
+      2
+    ]
   }
 }

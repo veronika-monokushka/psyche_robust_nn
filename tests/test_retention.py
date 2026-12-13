@@ -23,9 +23,9 @@ def test_winners_use_validation_group_by_source_architecture_loss_and_stable_tie
 
 def test_deletion_interruption_preserves_completed_summary_and_is_retryable(tmp_path, monkeypatch):
     stage = tmp_path/"stage"; stage.mkdir()
-    write_json(stage/"result.json", {"metrics": {"test": {"kappa": .4}}})
+    write_json(stage/"result.json", {"loss": "cauchy", "beta": 2.0, "phase": 1, "best_epoch": 1, "primary_metric": "kappa", "metrics": {"test": {"kappa": .4}}})
     (stage/"best.pt").write_bytes(b"checkpoint")
-    (stage/"history.json").write_text("[]")
+    write_json(stage/"history.json", [{"epoch": 1, "train_loss": .5, "validation_loss": .6, "validation": {"kappa": .4}}])
     write_json(stage/"input_provenance.json", {"source_id": "source_01"})
     write_json(stage/"status.json", {"status": "complete", "attempt": 1,
                "artifacts": complete_artifacts(stage, ["result.json", "best.pt", "history.json", "input_provenance.json"])})
@@ -44,6 +44,6 @@ def test_deletion_interruption_preserves_completed_summary_and_is_retryable(tmp_
     monkeypatch.setattr(Path, "unlink", original)
     compact_stage(stage)
     assert completed(stage)
-    assert {p.name for p in stage.iterdir()} == {"result.json", "status.json", "input_provenance.json"}
+    assert {p.name for p in stage.iterdir()} == {"result.json", "status.json", "input_provenance.json", "learning_curves.png"}
     (stage/"result.json").write_text("{}")
     assert not completed(stage)  # Actual damage remains detectable.

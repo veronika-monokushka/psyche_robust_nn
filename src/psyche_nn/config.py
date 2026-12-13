@@ -1,4 +1,4 @@
-"""Strict experiment configuration; architecture selection is deliberately absent."""
+"""Strict experiment configuration and supported architecture selection."""
 from decimal import Decimal
 import json
 import math
@@ -53,12 +53,29 @@ def parameters(name, spec):
 def load_config(path):
     path = Path(path).resolve()
     raw = json.loads(path.read_text())
-    allowed = {"data_path", "output_dir", "n_features", "seed", "training", "losses", "smoke_test"}
+    allowed = {"data_path", "output_dir", "n_features", "seed", "training", "losses", "smoke_test", "top_k", "loss_names", "architectures"}
     if not isinstance(raw, dict) or set(raw)-allowed:
-        raise ValueError(f"Unknown configuration keys: {set(raw)-allowed}; both architectures always run")
+        raise ValueError(f"Unknown configuration keys: {set(raw)-allowed}")
     mode = raw.get("n_features", 35)
     if type(mode) is not int or mode not in {35, 80}:
         raise ValueError("n_features must be exactly 35 (union of five seeds) or 80")
+    architectures_raw = raw.get("architectures", {})
+    # Accept legacy shared lists, but always resolve to independent phase lists.
+    if isinstance(architectures_raw, list):
+        architectures_raw = {phase: architectures_raw for phase in ("phase_1", "phase_2")}
+    if (not isinstance(architectures_raw, dict)
+            or set(architectures_raw)-{"phase_1", "phase_2"}):
+        raise ValueError("architectures must contain phase_1 and/or phase_2 lists")
+    architectures = {}
+    for phase in ("phase_1", "phase_2"):
+        values = architectures_raw.get(phase, [1, 2])
+        if (not isinstance(values, list) or not values
+                or any(type(n) is not int or n not in (1, 2) for n in values)
+                or len(set(values)) != len(values)):
+            raise ValueError(f"architectures.{phase} must be [1], [2], [1, 2], or [2, 1]")
+        architectures[phase] = list(values)
+    top_k = raw.get("top_k", 3)
+    positive_int(top_k, "top_k")
     seed = raw.get("seed", 9845)
     if type(seed) is not int or not 0 <= seed < 2**32:
         raise ValueError("seed must be an integer in [0, 2**32)")
@@ -86,10 +103,20 @@ def load_config(path):
     losses = raw.get("losses", {})
     if not isinstance(losses, dict) or not losses:
         raise ValueError("At least one loss is required")
-    grid = {name: parameters(name, spec) for name, spec in losses.items()}
+    all_grids = {name: parameters(name, spec) for name, spec in losses.items()}
+    loss_names = raw.get("loss_names", list(losses))
+    if (not isinstance(loss_names, list) or not loss_names
+            or any(not isinstance(name, str) or name not in LOSS_NAMES for name in loss_names)):
+        raise ValueError("loss_names must be a nonempty list using only: " + ", ".join(sorted(LOSS_NAMES)))
+    if len(set(loss_names)) != len(loss_names):
+        raise ValueError("loss_names must not contain duplicates")
+    missing = [name for name in loss_names if name not in losses]
+    if missing:
+        raise ValueError("Missing parameter specifications in losses for: " + ", ".join(missing))
+    grid = {name: all_grids[name] for name in loss_names}
     cfg = {"data_path": str((ROOT / raw.get("data_path", "data/anon_processed_df_parquet")).resolve()),
            "output_dir": str((ROOT / raw.get("output_dir", "outputs/default_28")).resolve()),
-           "n_features": mode, "seed": seed, "training": training, "losses": losses, "grid": grid}
+           "n_features": mode, "architectures": architectures, "seed": seed, "top_k": top_k, "training": training, "loss_names": loss_names, "losses": losses, "grid": grid}
     if "smoke_test" in raw:
         smoke = raw["smoke_test"]
         if not isinstance(smoke, dict) or set(smoke) != {"max_participants", "test_participants", "validation_participants"}:

@@ -249,3 +249,78 @@ def test_top_three_phase1_selection_uses_test_kappa_and_stable_ties():
     assert len(select_top_phase1(rows[:2])) == 2
     with pytest.raises(ValueError, match="finite"):
         select_top_phase1([{"metrics": {"test": {"kappa": None}}}])
+
+
+def test_top_k_config_validation_and_selection(tmp_path):
+    import json
+    from psyche_nn.config import load_config
+    from psyche_nn.pipeline import select_top_phase1
+    path = tmp_path/"config.json"
+    raw = {"losses": {"ce": None}}
+    path.write_text(json.dumps(raw))
+    assert load_config(path)["top_k"] == 3
+    rows = [{"metrics": {"test": {"kappa": value}}} for value in [.4, .6, .5]]
+    for value in (1, 2, 5):
+        raw["top_k"] = value
+        path.write_text(json.dumps(raw))
+        assert load_config(path)["top_k"] == value
+        assert len(select_top_phase1(rows, value)) == min(value, 3)
+    for value in (0, -1, True, 1.5, "3", None):
+        raw["top_k"] = value
+        path.write_text(json.dumps(raw))
+        with pytest.raises(ValueError):
+            load_config(path)
+
+
+def test_loss_names_selection_order_and_validation(tmp_path):
+    import json
+    from psyche_nn.config import load_config
+    path = tmp_path/"config.json"
+    raw = {"losses": {"ce": None, "log_cosh": None, "cauchy": {"value": 2}}}
+    path.write_text(json.dumps(raw))
+    assert list(load_config(path)["grid"]) == ["ce", "log_cosh", "cauchy"]
+    raw["loss_names"] = ["cauchy", "ce"]
+    path.write_text(json.dumps(raw))
+    cfg = load_config(path)
+    assert list(cfg["grid"]) == ["cauchy", "ce"]
+    assert cfg["loss_names"] == ["cauchy", "ce"]
+    for value in ([], ["ce", "ce"], ["unknown"], "ce", [1], [None], ["welsch"]):
+        raw["loss_names"] = value
+        path.write_text(json.dumps(raw))
+        with pytest.raises(ValueError):
+            load_config(path)
+
+
+def test_architecture_selection_validation(tmp_path):
+    import json
+    from psyche_nn.config import load_config
+    path = tmp_path/"config.json"
+    raw = {"losses": {"ce": None}}
+    path.write_text(json.dumps(raw))
+    assert load_config(path)["architectures"] == {"phase_1": [1, 2], "phase_2": [1, 2]}
+    for value in ([1], [2], [1, 2], [2, 1]):
+        raw["architectures"] = value
+        path.write_text(json.dumps(raw))
+        assert load_config(path)["architectures"] == {"phase_1": value, "phase_2": value}
+    for value in ([], [0], [3], [True], [1.0], [1, 1], "1", None):
+        raw["architectures"] = value
+        path.write_text(json.dumps(raw))
+        with pytest.raises(ValueError):
+            load_config(path)
+
+
+def test_independent_architecture_lists(tmp_path):
+    import json
+    from psyche_nn.config import load_config
+    path = tmp_path/"config.json"
+    raw = {"losses": {"ce": None}, "architectures": {"phase_1": [1], "phase_2": [2, 1]}}
+    path.write_text(json.dumps(raw))
+    assert load_config(path)["architectures"] == raw["architectures"]
+    raw["architectures"] = {"phase_1": [1]}
+    path.write_text(json.dumps(raw))
+    assert load_config(path)["architectures"]["phase_2"] == [1, 2]
+    for value in ({"phase_3": [1]}, {"phase_1": []}, {"phase_2": [1, 1]}, {"phase_2": [True]}):
+        raw["architectures"] = value
+        path.write_text(json.dumps(raw))
+        with pytest.raises(ValueError):
+            load_config(path)
