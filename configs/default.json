@@ -38,5 +38,24 @@
     "andrews": {
       "value": 4.85
     }
+  },
+  "top_k": 3,
+  "loss_names": [
+    "ce",
+    "log_cosh",
+    "charbonnier",
+    "cauchy",
+    "welsch",
+    "andrews"
+  ],
+  "architectures": {
+    "phase_1": [
+      1,
+      2
+    ],
+    "phase_2": [
+      1,
+      2
+    ]
   }
 }

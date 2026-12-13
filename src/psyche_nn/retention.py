@@ -3,7 +3,7 @@ from pathlib import Path
 
 from .artifacts import completed, complete_artifacts, read_json, sha256, write_json
 
-DETAIL_FILES = ("best.pt", "history.json", "history.csv", "learning_curves.png",
+DETAIL_FILES = ("best.pt", "history.json", "history.csv",
                 "preprocessor.json", "class_weights.json", "predictions_train.parquet",
                 "predictions_validation.parquet", "predictions_test.parquet",
                 "intermediate_predictions.parquet")
@@ -40,7 +40,14 @@ def compact_stage(path):
         raise ValueError(f"Cannot compact incomplete or damaged stage: {path}")
     # First commit the summary-only contract. An interruption during deletion
     # leaves extra files, never a false missing-checkpoint/retraining condition.
-    _seal(path, ["result.json"], "summary_only", [])
+    # Render before discarding the history; keep the curve for every candidate.
+    if not (path/"learning_curves.png").exists() and (path/"history.json").exists():
+        from .plots import learning_curves
+        learning_curves(path)
+    names = ["result.json"]
+    if (path/"learning_curves.png").exists():
+        names.append("learning_curves.png")
+    _seal(path, names, "summary_only", [])
     for name in DETAIL_FILES:
         (path/name).unlink(missing_ok=True)
 
@@ -135,7 +142,7 @@ def write_retention_summary(root, results):
         (retained if item["retention"] == "retained" else compact).append(item)
     write_json(root/"retained_models.json", retained)
     write_json(root/"retention_summary.json", {
-        "policy": "validation winner per phase/source/architecture/loss plus phase-1 test-top-three sources",
+        "policy": "validation winner per phase/source/architecture/loss plus phase-1 test-top-k sources",
         "total_models": len(results), "retained_models": len(retained),
         "summary_only_models": sum(r["retention"] == "summary_only" for r in compact),
         "pending_models": sum(r["retention"] == "pending" for r in compact),

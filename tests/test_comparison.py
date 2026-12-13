@@ -6,6 +6,7 @@ from psyche_nn.comparison import comparison_data, write_comparison
 def row(phase, layers, loss, beta, score, source=None):
     return {"phase": phase, "layers": layers, "loss": loss, "beta": beta,
             "input_dim": 35 if phase == 1 else 23, "source_id": source,
+            "stage": f"layers_{layers}/{loss}/beta_{beta}/phase_{phase}",
             "metrics": {"test": {"kappa" if phase == 1 else "auprc": score},
                         "validation": {"kappa" if phase == 1 else "auprc": 1-score}}}
 

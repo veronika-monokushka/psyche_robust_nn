@@ -12,7 +12,7 @@ from .config import load_config
 def main(argv=None):
     parser = argparse.ArgumentParser(description="PSYCHE-D neural-network experiments")
     commands = parser.add_subparsers(dest="command", required=True)
-    run_parser = commands.add_parser("run", help="Run phase 1, then optionally the phase-2 full grid for its test-top-three sources")
+    run_parser = commands.add_parser("run", help="Run phase 1, then optionally the phase-2 full grid for its test-top-k sources")
     run_parser.add_argument("--config", default="configs/default.json")
     run_parser.add_argument("--phase", choices=["1", "2", "all"], default="1",
                             help="1: phase 1 only (default); 2: phase 2 from completed phase 1; all: both sequentially")

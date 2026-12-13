@@ -1,4 +1,4 @@
-"""Full phase-1 grid, test-top-three sources, then independent full phase-2 grids."""
+"""Full phase-1 grid, test-top-k sources, then independent full phase-2 grids."""
 from contextlib import contextmanager
 import fcntl
 import importlib.metadata
@@ -117,8 +117,8 @@ def _run(config, root, context, phase):
         phase1 = _run_phase1(config, root, frames1, intermediate_rows, p1cols)
     else:
         phase1 = _collect_phase1(config, root)
-    retain_phase1(root, phase1, select_top_phase1(phase1), frames1, intermediate_rows)
-    sources = _select_sources(root, phase1)
+    retain_phase1(root, phase1, select_top_phase1(phase1, config.get("top_k", 3)), frames1, intermediate_rows)
+    sources = _select_sources(root, phase1, config.get("top_k", 3))
     existing_phase2 = read_json(root/"phase_2_results.json") if (root/"phase_2_results.json").exists() else []
     if phase in {"2", "all"}:
         phase2 = _run_phase2(config, root, data, splits, p2cols, sources, phase1)
@@ -151,7 +151,7 @@ def _export(root, results):
 
 def _run_phase1(config, root, frames, intermediate, columns):
     results = []
-    for layers in (1, 2):
+    for layers in config["architectures"]["phase_1"]:
         for loss, betas in config["grid"].items():
             candidates = []
             for beta in betas:
@@ -169,7 +169,7 @@ def _run_phase1(config, root, frames, intermediate, columns):
 
 def _collect_phase1(config, root):
     results = []
-    for layers in (1, 2):
+    for layers in config["architectures"]["phase_1"]:
         for loss, betas in config["grid"].items():
             for beta in betas:
                 path = stage_path(root, layers, loss, beta, 1)
@@ -180,17 +180,19 @@ def _collect_phase1(config, root):
 
 
 def select_top_phase1(results, count=3):
+    if type(count) is not int or count < 1:
+        raise ValueError("top_k must be a positive integer")
     valid = [r for r in results if r["metrics"]["test"].get("kappa") is not None
              and math.isfinite(r["metrics"]["test"]["kappa"])]
     if not valid:
-        raise ValueError("No finite phase-1 test kappa available for top-three selection")
+        raise ValueError("No finite phase-1 test kappa available for top-k selection")
     # Ties retain configured order: layers, losses, then beta grid order.
     return sorted(valid, key=lambda r: r["metrics"]["test"]["kappa"], reverse=True)[:count]
 
 
-def _select_sources(root, results):
+def _select_sources(root, results, count=3):
     sources = []
-    for rank, result in enumerate(select_top_phase1(results), 1):
+    for rank, result in enumerate(select_top_phase1(results, count), 1):
         path = root/result["stage"]
         sources.append({**result, "source_id": f"source_{rank:02d}", "source_rank": rank,
                         "selected_by": "phase_1.test.kappa", "selection_uses_test": True,
@@ -226,7 +228,7 @@ def _run_phase2(config, root, data, splits, columns, sources, phase1):
                       "phase1_training_prediction_policy": "author-style in-sample participants; not out-of-fold",
                       "phase2_inputs_path": str(input_path.relative_to(root)),
                       "phase2_inputs_sha256": sha256(input_path)}
-        for layers in (1, 2):
+        for layers in config["architectures"]["phase_2"]:
             for loss, betas in config["grid"].items():
                 candidates = []
                 group_results = []
