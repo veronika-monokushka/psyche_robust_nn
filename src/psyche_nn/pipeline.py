@@ -145,6 +145,8 @@ def _export(root, results):
     write_metrics(root, results)
     write_test_ranking(root, results)
     write_retention_summary(root, results)
+    from .comparison import write_comparison
+    write_comparison(root, results)
 
 
 def _run_phase1(config, root, frames, intermediate, columns):

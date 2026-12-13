@@ -41,6 +41,8 @@ def main(argv=None):
         elif args.command == "summarize":
             from .reporting import write_test_ranking
             path = write_test_ranking(args.output)
+            from .comparison import write_comparison
+            write_comparison(args.output)
             log.info("Saved test ranking to %s", path)
         else:
             from .training import load_predictor, predict_tensor, prediction_frame
